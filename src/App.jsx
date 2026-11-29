@@ -16,33 +16,34 @@ import * as legalPage from './pages/legal.jsx';
 import * as nosotrosPage from './pages/nosotros.jsx';
 import * as productoPage from './pages/producto.jsx';
 import * as tiendaPage from './pages/tienda.jsx';
+import * as usuariosPage from './pages/usuarios.jsx';
 
 // NAVEGACIÓN INTERNA. Reproduce la semántica de la antigua web multipágina:
 // - Ir a otra página equivale a cargarla de nuevo: se reinicia el estado de la interfaz (menús,
-//   buscador, minicarrito, filtros…) y se empieza arriba, o en la sección del #fragmento si existe.
-// - Cambiar solo el #fragmento de la página actual no la recarga (como un ancla del navegador).
-// - Pasar de un producto a otro tampoco, porque antes era el #id dentro de producto.html.
+//   buscador, minicarrito, filtros…) y se empieza arriba, o en la sección del #fragmento si existe
+// - Cambiar solo el #fragmento de la página actual no la recarga (como un ancla del navegador)
+// - Pasar de un producto a otro tampoco, porque antes era el #id dentro de producto.html
 let contadorCargas = 0;
 const nuevaCarga = () => `carga-${++contadorCargas}`;
 
-// ACTUALIZA EL TÍTULO Y LA META DESCRIPCIÓN DEL DOCUMENTO.
+// ACTUALIZA EL TÍTULO Y LA META DESCRIPCIÓN DEL DOCUMENTO
 function actualizarMetadatos(titulo, descripcion) {
 	document.title = titulo;
 	const description = document.querySelector('meta[name="description"]');
 	if (description) description.content = descripcion;
 }
 
-// PÁGINA: COMPONENTE REACT DE src/pages/ CON SU TÍTULO Y META DESCRIPCIÓN.
+// PÁGINA: COMPONENTE REACT DE src/pages/ CON SU TÍTULO Y META DESCRIPCIÓN
 function PaginaReact({ pagina }) {
 	// EFECTO DE DISEÑO: SE EJECUTA ANTES QUE LOS EFECTOS DE LA PÁGINA, QUE PUEDEN AJUSTAR EL TÍTULO
-	// (LA FICHA DE PRODUCTO USA EL NOMBRE DEL RELOJ).
+	// (LA FICHA DE PRODUCTO USA EL NOMBRE DEL RELOJ)
 	useLayoutEffect(() => actualizarMetadatos(pagina.title, pagina.description), [pagina]);
 	const Pagina = pagina.default;
 	return <Pagina />;
 }
 
 // RUTAS ANTIGUAS (*.html) → RUTA NUEVA EQUIVALENTE; CUALQUIER OTRA RUTA DESCONOCIDA → PORTADA
-// (la web multipágina también mostraba la portada para páginas desconocidas).
+// (la web multipágina también mostraba la portada para páginas desconocidas)
 function RedireccionAntigua() {
 	const location = useLocation();
 	const destino = rutaDesdeAntigua(location.pathname, location.hash) ?? '/';
@@ -55,16 +56,16 @@ function Layout() {
 	const navigate = useNavigate();
 	const anterior = useRef(null);
 
-	// IDENTIFICADOR DE "CARGA DE PÁGINA": AL CAMBIAR, SE MONTA DE NUEVO TODA LA INTERFAZ.
+	// IDENTIFICADOR DE "CARGA DE PÁGINA": AL CAMBIAR, SE MONTA DE NUEVO TODA LA INTERFAZ
 	const carga = useMemo(() => {
 		if (location.state?.carga) return location.state.carga;
-		// SIN ESTADO (CARGA INICIAL O ATRÁS/ADELANTE A ELLA): SI SOLO CAMBIA EL FRAGMENTO, ES LA MISMA PÁGINA.
+		// SIN ESTADO (CARGA INICIAL O ATRÁS/ADELANTE A ELLA): SI SOLO CAMBIA EL FRAGMENTO, ES LA MISMA PÁGINA
 		if (anterior.current && anterior.current.pathname === location.pathname) return anterior.current.carga;
 		return `inicial-${location.key}`;
 	}, [location]);
 	useEffect(() => { anterior.current = { pathname: location.pathname, carga }; }, [location.pathname, carga]);
 
-	// NAVEGA A UNA RUTA INTERNA DECIDIENDO SI EQUIVALE A CARGAR OTRA PÁGINA O A UN CAMBIO DENTRO DE ELLA.
+	// NAVEGA A UNA RUTA INTERNA DECIDIENDO SI EQUIVALE A CARGAR OTRA PÁGINA O A UN CAMBIO DENTRO DE ELLA
 	const navegar = useCallback((destino) => {
 		const actual = window.location;
 		const url = new URL(destino, actual.href);
@@ -81,7 +82,7 @@ function Layout() {
 	const navegarRef = useRef(navegar);
 	navegarRef.current = navegar;
 
-	// LOS ENLACES INTERNOS (<a href="/tienda">, <a href="#seccion">…) NAVEGAN CON EL ROUTER, SIN RECARGAR.
+	// LOS ENLACES INTERNOS (<a href="/tienda">, <a href="#seccion">…) NAVEGAN CON EL ROUTER, SIN RECARGAR
 	useEffect(() => {
 		const alHacerClic = (evento) => {
 			if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
@@ -98,7 +99,7 @@ function Layout() {
 	}, []);
 
 	// DESPLAZAMIENTO: AL "CARGAR" UNA PÁGINA, ARRIBA O A LA SECCIÓN DEL FRAGMENTO; EN UN CAMBIO DE
-	// FRAGMENTO, A ESA SECCIÓN. ATRÁS/ADELANTE LO GESTIONA EL NAVEGADOR.
+	// FRAGMENTO, A ESA SECCIÓN. ATRÁS/ADELANTE LO GESTIONA EL NAVEGADOR
 	const primeraVez = useRef(true);
 	useLayoutEffect(() => {
 		const seccion = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
@@ -126,7 +127,7 @@ function Layout() {
 	);
 }
 
-// LAS ONCE PÁGINAS DEL SITIO (MISMO ORDEN Y CORRESPONDENCIA QUE EL PLAN DE MIGRACIÓN).
+// LAS ONCE PÁGINAS DEL SITIO (MISMO ORDEN Y CORRESPONDENCIA QUE EL PLAN DE MIGRACIÓN)
 export default function App() {
 	return (
 		<Routes>
@@ -144,6 +145,7 @@ export default function App() {
 				<Route path="nosotros" element={<PaginaReact pagina={nosotrosPage} />} />
 				<Route path="legal" element={<PaginaReact pagina={legalPage} />} />
 				<Route path="incidencias" element={<PaginaReact pagina={incidenciasPage} />} />
+				<Route path="usuarios" element={<PaginaReact pagina={usuariosPage} />} />
 				<Route path="*" element={<RedireccionAntigua />} />
 			</Route>
 		</Routes>

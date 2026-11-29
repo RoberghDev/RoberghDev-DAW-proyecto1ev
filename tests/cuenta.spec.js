@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { abrir, serializar, vigilarErrores } from './utils/dom.js';
 
-// PÁGINA DE CUENTA. Fijado con la versión heredada (cuenta.js) antes de migrarla.
-// La API NO se llama de verdad: page.route simula sus respuestas y registra lo que se envía.
+// PÁGINA DE CUENTA. Fijado con la versión heredada (cuenta.js) antes de migrarla
+// La API NO se llama de verdad: page.route simula sus respuestas y registra lo que se envía
 
 const almacen = (page, clave) => page.evaluate((c) => JSON.parse(localStorage.getItem('okidokei.' + c)), clave);
 
 // SIMULA LOS ENDPOINTS DE LA API. Cada respuesta puede ser una función (peticion) => opciones de route.fulfill
-// o 'abort' para un fallo de red. Devuelve la lista de peticiones recibidas.
+// o 'abort' para un fallo de red. Devuelve la lista de peticiones recibidas
 async function simularApi(page, respuestas) {
   const peticiones = [];
   await page.route('**/api/usuarios/**', async (route) => {
@@ -30,7 +30,7 @@ function vigilarConsola(page) {
   return mensajes;
 }
 
-// LAS PESTAÑAS SOLO SE VEN EN MÓVIL; EN ESCRITORIO SE MUESTRAN LOS DOS FORMULARIOS.
+// LAS PESTAÑAS SOLO SE VEN EN MÓVIL; EN ESCRITORIO SE MUESTRAN LOS DOS FORMULARIOS
 test('cuenta: pestañas de entrar y crear cuenta (móvil)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await abrir(page, '/cuenta.html');
@@ -88,7 +88,7 @@ test('cuenta: inicio de sesión correcto', async ({ page }) => {
   expect(await almacen(page, 'token')).toBe('tok-123');
   expect(await almacen(page, 'usuario')).toEqual({ nombre: 'ana@ejemplo.com', email: 'ana@ejemplo.com' });
   expect(await serializar(page, 'main')).toMatchSnapshot('cuenta-tras-login.json');
-  // LA CABECERA NO REFLEJA LA SESIÓN HASTA EL SIGUIENTE CAMBIO DE CARRITO/FAVORITOS O RECARGA.
+  // LA CABECERA NO REFLEJA LA SESIÓN HASTA EL SIGUIENTE CAMBIO DE CARRITO/FAVORITOS O RECARGA
   await expect(page.locator('#userBtn')).toHaveAttribute('aria-label', 'Mi cuenta');
 
   await page.locator('#logout').click();

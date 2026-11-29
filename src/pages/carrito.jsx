@@ -4,15 +4,15 @@ import { buscarProducto } from '../catalogo.js';
 import { eventosFoto } from '../components/foto.js';
 import { useStore } from '../store.jsx';
 
-// Migrada desde la plantilla heredada carrito.html y public/js/carrito.js (fase 3).
+// Migrada desde la plantilla heredada carrito.html y public/js/carrito.js (fase 3)
 export const title = 'OKIDOKEI · Carrito';
 export const description = 'Tu carrito de OKIDOKEI.';
 
-// FILA DEL CARRITO (MISMO HTML QUE GENERABA carrito.js).
+// FILA DEL CARRITO (MISMO HTML QUE GENERABA carrito.js)
 function FilaCarrito({ linea }) {
     const store = useStore();
     const producto = buscarProducto(linea.id);
-    if (!producto) return null; // EL CATÁLOGO DE LA API TODAVÍA NO HA LLEGADO.
+    if (!producto) return null; // EL CATÁLOGO DE LA API TODAVÍA NO HA LLEGADO
     const coleccion = buscarColeccion(producto.coleccion);
     return <li className="row-item" data-id={producto.id}>
         <a className="row-thumb foto" href={`/producto/${producto.id}`}><img src={fotoProducto(producto)} alt={producto.nombre} data-foto="" {...eventosFoto} /></a>
@@ -25,7 +25,7 @@ function FilaCarrito({ linea }) {
     </li>;
 }
 
-// PAGO DE PRUEBA: VALIDA LA ACEPTACIÓN DE CONDICIONES.
+// PAGO DE PRUEBA: VALIDA LA ACEPTACIÓN DE CONDICIONES
 function Checkout() {
     const [mensaje, setMensaje] = useState('');
     const aceptoRef = useRef(null);

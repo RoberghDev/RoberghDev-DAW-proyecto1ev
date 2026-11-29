@@ -8,25 +8,25 @@ import { fechaCorta, textoEstado } from '../incidencias.js';
 import IncidenciasModerador from '../components/IncidenciasModerador.jsx';
 import { crearTicket, verMisTickets } from '../../services/api.js';
 
-// PÁGINA DE INCIDENCIAS DE MANTENIMIENTO (/incidencias).
+// PÁGINA DE INCIDENCIAS DE MANTENIMIENTO (/incidencias)
 // Cada página exporta su título y su descripción (App.jsx los pone en el <head>)
-// y, por defecto, el componente que se pinta.
+// y, por defecto, el componente que se pinta
 export const title = 'OKIDOKEI · Incidencias';
 export const description = 'Gestiona las incidencias de mantenimiento de tus relojes.';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PÁGINA: COMPRUEBA LA SESIÓN Y ELIGE QUÉ VISTA PINTAR SEGÚN EL ROL.
+// PÁGINA: COMPRUEBA LA SESIÓN Y ELIGE QUÉ VISTA PINTAR SEGÚN EL ROL
 // Cada vista es un componente distinto con sus propios hooks; así ninguna tiene que
-// preocuparse de los datos de la otra.
+// preocuparse de los datos de la otra
 // ─────────────────────────────────────────────────────────────────────────────
 export default function Incidencias() {
     const { user } = useStore();
     const sesion = datosDeSesion();
 
-    // SIN SESIÓN (O CON UN TOKEN QUE NO SE PUEDE LEER): SE REDIRIGE AL LOGIN.
+    // SIN SESIÓN (O CON UN TOKEN QUE NO SE PUEDE LEER): SE REDIRIGE AL LOGIN
     if (!user || !sesion) return <Navigate to="/cuenta" replace state={{ desplazar: 'inicio' }} />;
 
-    // MOD Y ADMIN VEN LA MISMA TABLA DE GESTIÓN; EL ADMIN, ADEMÁS, PUEDE ELIMINAR.
+    // MOD Y ADMIN VEN LA MISMA TABLA DE GESTIÓN; EL ADMIN, ADEMÁS, PUEDE ELIMINAR
     const esAdmin = sesion.rol === 'ADMIN';
     const esModerador = sesion.rol === 'MOD' || esAdmin;
 
@@ -45,7 +45,7 @@ export default function Incidencias() {
     </section>
 
     <section className="section-dark section">
-        {/* RENDERIZADO CONDICIONAL POR ROL: UNA VISTA U OTRA. */}
+        {/* RENDERIZADO CONDICIONAL POR ROL: UNA VISTA U OTRA */}
         {esModerador
             ? <div className="wrap"><IncidenciasModerador sesion={sesion} puedeEliminar={esAdmin} /></div>
             : <IncidenciasUsuario sesion={sesion} />}
@@ -55,24 +55,24 @@ export default function Incidencias() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// VISTA DEL USUARIO (ROL USER): BOTÓN PARA CREAR + TABLA CON SUS INCIDENCIAS.
+// VISTA DEL USUARIO (ROL USER): BOTÓN PARA CREAR + TABLA CON SUS INCIDENCIAS
 // ─────────────────────────────────────────────────────────────────────────────
 function IncidenciasUsuario({ sesion }) {
     const { catalogo } = useStore();
 
     // ESTADO DE LA PÁGINA. Cada useState guarda un dato; al cambiarlo con su "set…",
-    // React vuelve a ejecutar esta función y repinta lo que haya cambiado.
+    // React vuelve a ejecutar esta función y repinta lo que haya cambiado
     const [incidencias, setIncidencias] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState('');
-    // ¿ESTÁ ABIERTO EL MODAL? EL BOTÓN LO PONE A true Y CERRARLO LO VUELVE A false.
+    // ¿ESTÁ ABIERTO EL MODAL? EL BOTÓN LO PONE A true Y CERRARLO LO VUELVE A false
     const [modalAbierto, setModalAbierto] = useState(false);
-    // CONTADOR QUE SOLO SIRVE PARA PEDIR LA LISTA OTRA VEZ (SUBE AL CREAR UNA INCIDENCIA).
+    // CONTADOR QUE SOLO SIRVE PARA PEDIR LA LISTA OTRA VEZ (SUBE AL CREAR UNA INCIDENCIA)
     const [recargas, setRecargas] = useState(0);
 
-    // useEffect: CÓDIGO QUE SE EJECUTA DESPUÉS DE PINTAR. Aquí, pedir las incidencias a la API.
+    // useEffect: CÓDIGO QUE SE EJECUTA DESPUÉS DE PINTAR. Aquí, pedir las incidencias a la API
     // El array del final [sesion.token, recargas] dice CUÁNDO repetirlo: al entrar y cada vez que
-    // cambie alguno de esos valores.
+    // cambie alguno de esos valores
     useEffect(() => {
         let activo = true;
         setCargando(true);
@@ -83,7 +83,7 @@ function IncidenciasUsuario({ sesion }) {
             .catch((errorCarga) => { if (activo) setError(errorCarga.message); })
             .finally(() => { if (activo) setCargando(false); });
 
-        // ESTA FUNCIÓN SE EJECUTA AL SALIR DE LA PÁGINA O ANTES DE REPETIR EL EFECTO.
+        // ESTA FUNCIÓN SE EJECUTA AL SALIR DE LA PÁGINA O ANTES DE REPETIR EL EFECTO
         return () => { activo = false; };
     }, [sesion.token, recargas]);
 
@@ -151,14 +151,14 @@ const LONGITUD_MINIMA = 10;
 
 function FormularioIncidencia({ sesion, relojes, alCrear, alCancelar }) {
     // COMPONENTES CONTROLADOS: el valor de cada campo vive en el estado de React
-    // (value={…}) y cada tecla lo actualiza (onChange). React siempre sabe qué hay escrito.
+    // (value={…}) y cada tecla lo actualiza (onChange). React siempre sabe qué hay escrito
     const [idProducto, setIdProducto] = useState('');
     const [texto, setTexto] = useState('');
     const [mensaje, setMensaje] = useState('');
     const [enviando, setEnviando] = useState(false);
 
     async function enviar(evento) {
-        evento.preventDefault(); // EVITA QUE EL NAVEGADOR RECARGUE LA PÁGINA AL ENVIAR.
+        evento.preventDefault(); // EVITA QUE EL NAVEGADOR RECARGUE LA PÁGINA AL ENVIAR
 
         if (!idProducto) { setMensaje('Elige el reloj que tiene el problema.'); return; }
         if (texto.trim().length < LONGITUD_MINIMA) { setMensaje(`Describe el problema con al menos ${LONGITUD_MINIMA} caracteres.`); return; }
@@ -169,7 +169,7 @@ function FormularioIncidencia({ sesion, relojes, alCrear, alCancelar }) {
         try {
             await crearTicket(sesion.token, sesion.id, idProducto, texto.trim());
             aviso('Incidencia enviada. Te avisaremos cuando el taller la revise.');
-            // NO HACE FALTA VACIAR LOS CAMPOS: alCrear() CIERRA EL MODAL Y EL FORMULARIO DESAPARECE.
+            // NO HACE FALTA VACIAR LOS CAMPOS: alCrear() CIERRA EL MODAL Y EL FORMULARIO DESAPARECE
             alCrear();
         } catch (error) {
             setMensaje(error.message);
@@ -206,11 +206,11 @@ function FormularioIncidencia({ sesion, relojes, alCrear, alCancelar }) {
 //      - EL MOD Y ADMIN VE TODAS LAS INCIDENCIAS
 function TablaIncidencias({ incidencias, cargando, error }) {
     // LAS MÁS RECIENTES PRIMERO. Se copia con [...] porque sort() cambia el array original,
-    // y en React los datos que llegan por props no se modifican.
+    // y en React los datos que llegan por props no se modifican
     const ordenadas = [...incidencias].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     const abiertas = incidencias.filter((ticket) => ticket.estado === 'abierto' || ticket.estado === 'en curso').length;
 
-    // RENDERIZADO CONDICIONAL: SEGÚN EL CASO, SE DEVUELVE UNA COSA U OTRA.
+    // RENDERIZADO CONDICIONAL: SEGÚN EL CASO, SE DEVUELVE UNA COSA U OTRA
     let contenido;
     if (cargando) contenido = <p className="inc-aviso">Cargando incidencias…</p>;
     else if (error) contenido = <p className="inc-aviso inc-error" role="alert">{error}</p>;

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 // FASE 4: LOS EFECTOS VISUALES NO DEJAN ANIMACIONES, LISTENERS, OBSERVERS NI CONTEXTOS WEBGL VIVOS
-// AL DESMONTARSE. Se montan y desmontan varias veces sobre una página sin animaciones propias.
+// AL DESMONTARSE. Se montan y desmontan varias veces sobre una página sin animaciones propias
 test.slow();
 
 test('hero 3D y engranajes liberan todo al desmontarse', async ({ page }) => {
   const errores = [];
   page.on('pageerror', (e) => errores.push(e.message));
   await page.addInitScript(() => {
-    // ESPÍAS SOBRE LAS APIS DEL NAVEGADOR QUE USAN LOS EFECTOS.
+    // ESPÍAS SOBRE LAS APIS DEL NAVEGADOR QUE USAN LOS EFECTOS
     const espia = { raf: 0, contextos: [], observando: 0, desconectados: 0, docAlta: 0, docBaja: 0 };
     window.__espia = espia;
     const rafOriginal = window.requestAnimationFrame.bind(window);
@@ -48,7 +48,7 @@ test('hero 3D y engranajes liberan todo al desmontarse', async ({ page }) => {
     for (let i = 0; i < 3; i++) {
       const desmontarHero = montar(HeroColecciones);
       const desmontarEngranajes = montar(Engranajes);
-      // ESPERA A QUE EL RENDERER EXISTA Y EL CARRUSEL ESTÉ ANIMANDO.
+      // ESPERA A QUE EL RENDERER EXISTA Y EL CARRUSEL ESTÉ ANIMANDO
       for (let t = 0; t < 300 && !document.querySelector('#hero3d')?.width; t++) await esperar(100);
       for (let t = 0; t < 300; t++) { const antes = espia.raf; await esperar(200); if (espia.raf > antes + 2) break; }
       const rafAntes = espia.raf;

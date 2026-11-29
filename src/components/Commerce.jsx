@@ -5,7 +5,7 @@ import { eventosFoto } from './foto.js';
 import { productosCatalogo } from '../catalogo.js';
 
 function Icon({ name }) { return <svg className="icon" aria-hidden="true"><use href={`#i-${name}`} /></svg>; }
-// ACCIONES DE UNA TARJETA (MISMO COMPORTAMIENTO QUE LA DELEGACIÓN DE CLICS DE comun.js).
+// ACCIONES DE UNA TARJETA (MISMO COMPORTAMIENTO QUE LA DELEGACIÓN DE CLICS DE comun.js)
 export function useAccionesProducto(product) {
   const store = useStore();
   const fav = store.favorites.includes(product.id);
@@ -25,8 +25,8 @@ export function useAccionesProducto(product) {
   };
 }
 
-// TARJETA DE PRODUCTO. Mismo HTML que las cards de las plantillas (tienda y portada).
-// destacada: VARIANTE DE LA PORTADA, SIN LOS data-* DE FILTRADO DE LA TIENDA.
+// TARJETA DE PRODUCTO. Mismo HTML que las cards de las plantillas (tienda y portada)
+// destacada: VARIANTE DE LA PORTADA, SIN LOS data-* DE FILTRADO DE LA TIENDA
 export function ProductCard({ product, order, hidden = false, destacada = false }) {
   const collection = buscarColeccion(product.coleccion);
   const { fav, favLabel, toggleFav, add } = useAccionesProducto(product);
@@ -72,7 +72,7 @@ export function ProductCard({ product, order, hidden = false, destacada = false 
 }
 
 // TARJETA QUE GENERABA OKI.tarjetaHTML (RELACIONADOS DE LA FICHA Y FAVORITOS): SIN LOS data-*
-// DE FILTRADO, CON alt VACÍO Y EL CORAZÓN SIN aria-hidden.
+// DE FILTRADO, CON alt VACÍO Y EL CORAZÓN SIN aria-hidden
 export function TarjetaSimple({ product }) {
   const collection = buscarColeccion(product.coleccion);
   const { fav, favLabel, toggleFav, add } = useAccionesProducto(product);

@@ -8,8 +8,8 @@ import HeroColecciones from '../components/HeroColecciones.jsx';
 import Engranajes from '../components/Engranajes.jsx';
 
 // Migrada desde la plantilla heredada index.html (fase 3). El carrusel 3D y los engranajes son
-// componentes React desde la fase 4 (antes hero.js, relojes3d.js y engranajes.js).
-// PIEZAS DESTACADAS: UN RELOJ DE LA API POR COLECCIÓN (LOS PRIMEROS 4); SI HAY MENOS COLECCIONES, SE COMPLETA.
+// componentes React desde la fase 4 (antes hero.js, relojes3d.js y engranajes.js)
+// PIEZAS DESTACADAS: UN RELOJ DE LA API POR COLECCIÓN (LOS PRIMEROS 4); SI HAY MENOS COLECCIONES, SE COMPLETA
 function destacados() {
   const catalogo = productosCatalogo();
   const vistas = new Set();
@@ -81,7 +81,7 @@ export default function Index() {
 
     <section className={'limited'} aria-labelledby={'limTitle'}>
         <div className={'wrap limited-grid'}>
-            <a className={'limited-img foto'} href={'/producto/origine'} aria-label={'Ver Origine Tourbillon'}><img src={'/assets/relojes/origine.jpg'} alt={'OKIDOKEI Origine con tourbillon visible a las 6'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
+            <a className={'limited-img foto'} href={'/producto/origine'} aria-label={'Ver Origine Tourbillon'}><img src={'/assets/imagenesDecorativas/origine_tourbillon_detail.png'} alt={'Detalle del tourbillon del OKIDOKEI Origine sobre esfera azul'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
             <div className={'limited-text'}>
                 <p className={'eyebrow'}>Edición limitada</p>
                 <h2 id={'limTitle'}><span className={'cu-text'}>ORIGINE</span> · TOURBILLON</h2>
@@ -128,11 +128,11 @@ export default function Index() {
                 <a className={'link-arrow'} href={'/journal'}>Ver todos los artículos <svg className={'icon'} aria-hidden={'true'}><use href={'#i-right'} /></svg></a>
             </div>
             <div className={'grid-3'}>
-                <article className={'story'}><a className={'story-img foto'} href={'/journal#esqueletado'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/journal/esqueletado.jpg'} alt={'Detalle del volante y los puentes de un movimiento esqueletado'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
+                <article className={'story'}><a className={'story-img foto'} href={'/journal#esqueletado'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/imagenesDecorativas/artesano_taller_origine.png'} alt={'Relojero revisando con lupa un reloj esqueletado en el taller'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
                     <div className={'story-body'}><p className={'eyebrow'}>Artesanía</p><h3><a href={'/journal#esqueletado'}>El arte del esqueletado</a></h3><p>Cómo se vacía un movimiento sin restarle resistencia.</p><a className={'link-arrow'} href={'/journal#esqueletado'}>Leer más <svg className={'icon'} aria-hidden={'true'}><use href={'#i-right'} /></svg></a></div></article>
-                <article className={'story'}><a className={'story-img foto'} href={'/journal#buceo'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/journal/buceo.jpg'} alt={'Perfil de un reloj de buceo con bisel giratorio y corona'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
+                <article className={'story'}><a className={'story-img foto'} href={'/journal#buceo'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/imagenesDecorativas/modelo_reloj_buceo_barco.png'} alt={'Hombre en un velero con un reloj de buceo de esfera azul'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
                     <div className={'story-body'}><p className={'eyebrow'}>Guía</p><h3><a href={'/journal#buceo'}>Cómo elegir tu primer reloj de buceo</a></h3><p>Hermeticidad, bisel y legibilidad: lo que de verdad importa.</p><a className={'link-arrow'} href={'/journal#buceo'}>Leer más <svg className={'icon'} aria-hidden={'true'}><use href={'#i-right'} /></svg></a></div></article>
-                <article className={'story'}><a className={'story-img foto'} href={'/journal#fases-lunares'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/journal/fases-lunares.jpg'} alt={'Ventana de fases lunares sobre una esfera blanca'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
+                <article className={'story'}><a className={'story-img foto'} href={'/journal#fases-lunares'} tabIndex={'-1'} aria-hidden={'true'}><img src={'/assets/imagenesDecorativas/origine_fase_lunar_detail.png'} alt={'Ventana de fases lunares con luna dorada y estrellas sobre esfera negra'} loading={'lazy'} data-foto="" {...eventosFoto} /></a>
                     <div className={'story-body'}><p className={'eyebrow'}>Colecciones</p><h3><a href={'/journal#fases-lunares'}>Fases lunares, una complicación poética</a></h3><p>El mecanismo que sigue el ciclo de 29,5 días de la luna.</p><a className={'link-arrow'} href={'/journal#fases-lunares'}>Leer más <svg className={'icon'} aria-hidden={'true'}><use href={'#i-right'} /></svg></a></div></article>
             </div>
         </div>

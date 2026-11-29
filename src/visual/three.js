@@ -1,5 +1,5 @@
-// CARGA LA COPIA LOCAL DE THREE.JS (public/js/vendor/three.min.js) UNA SOLA VEZ.
-// Se mantiene como script clásico con el global THREE, igual que antes de la migración.
+// CARGA LA COPIA LOCAL DE THREE.JS (public/js/vendor/three.min.js) UNA SOLA VEZ
+// Se mantiene como script clásico con el global THREE, igual que antes de la migración
 let promesaThree = null;
 
 export function cargarThree() {

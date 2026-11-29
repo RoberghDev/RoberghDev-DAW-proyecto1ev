@@ -4,13 +4,13 @@ import { carrito, favoritos, leer } from './store/storage.js';
 import { aviso, suscribirUI } from './store/ui.js';
 
 // CAPA REACT SOBRE src/store/storage.js Y src/store/ui.js. No reimplementa la lógica
-// de negocio: la expone en un contexto y se vuelve a pintar cuando cambia el estado.
+// de negocio: la expone en un contexto y se vuelve a pintar cuando cambia el estado
 const StoreContext = createContext(null);
 
 const DURACION_AVISO = 2800;
 
 // AVISO GLOBAL. Siempre presente en el DOM (como el #toast heredado) para que la
-// transición CSS de .toast/.show funcione; al ocultarse conserva el último texto.
+// transición CSS de .toast/.show funcione; al ocultarse conserva el último texto
 function Toast({ texto, visible }) {
   return <div className={`toast${visible ? ' show' : ''}`} id="toast" role="status" aria-live="polite">{texto}</div>;
 }
@@ -26,7 +26,7 @@ export function StoreProvider({ children }) {
     document.addEventListener('oki:catalogo', refresh);
     window.addEventListener('storage', refresh);
     // DESCARGA LOS PRODUCTOS DE LA API UNA SOLA VEZ PARA TODA LA WEB. El then() vuelve a pintar
-    // aunque la descarga terminase antes de registrar el listener (el proveedor se remonta al navegar).
+    // aunque la descarga terminase antes de registrar el listener (el proveedor se remonta al navegar)
     cargarCatalogo().then(refresh);
     return () => {
       document.removeEventListener('oki:carrito', refresh);
@@ -40,18 +40,18 @@ export function StoreProvider({ children }) {
   }), []);
   useEffect(() => {
     if (!avisoActual.visible) return undefined;
-    // CADA AVISO NUEVO REINICIA EL TEMPORIZADOR, AUNQUE EL TEXTO SE REPITA.
+    // CADA AVISO NUEVO REINICIA EL TEMPORIZADOR, AUNQUE EL TEXTO SE REPITA
     const timer = window.setTimeout(() => setAvisoActual((anterior) => ({ ...anterior, visible: false })), DURACION_AVISO);
     return () => window.clearTimeout(timer);
   }, [avisoActual.numero, avisoActual.visible]);
-  // LOS DATOS SOLO SE RELEEN CUANDO CAMBIA EL ESTADO COMPARTIDO (IGUAL QUE EL LEGADO).
+  // LOS DATOS SOLO SE RELEEN CUANDO CAMBIA EL ESTADO COMPARTIDO (IGUAL QUE EL LEGADO)
   const datos = useMemo(() => ({
     cart: carrito.items(),
     favorites: favoritos.lista(),
     user: leer('usuario', null),
     cartCount: carrito.cantidad(),
     total: carrito.total(),
-    // CATÁLOGO DE LA API: { productos, estado: 'cargando' | 'listo' | 'error', error }.
+    // CATÁLOGO DE LA API: { productos, estado: 'cargando' | 'listo' | 'error', error }
     catalogo: estadoCatalogo()
   }), [revision]);
   const api = useMemo(() => ({

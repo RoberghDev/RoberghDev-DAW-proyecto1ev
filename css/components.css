@@ -25,6 +25,21 @@
     color: var(--black);
 }
 
+.btn-acc-form {
+    border: 1px solid var(--copper);
+    color: var(--text-on-dark);
+    background: rgba(10, 10, 10, .45);
+}
+
+.btn-acc-form:hover {
+    background: var(--cu-grad);
+    background-size: 160% 100%;
+    background-position: 100% 0;
+    color: #1a0f08;
+    border: 0;
+    transition: background-position .5s;
+}
+
 .btn-dark {
     background: var(--black);
     color: var(--white);
@@ -854,6 +869,7 @@
     align-items: flex-start;
     font-size: 13px;
     color: var(--muted-on-dark);
+    cursor: pointer;
 }
 
 .check input {
@@ -862,6 +878,7 @@
     margin: 2px 0 0;
     accent-color: var(--copper);
     flex: none;
+    cursor: pointer;
 }
 
 .on-light .check {
@@ -1351,4 +1368,8 @@
 
 .foot-bottom a:hover {
     color: var(--white);
+}
+
+.drop a[aria-current="page"] {
+    color: var(--copper-hi);
 }

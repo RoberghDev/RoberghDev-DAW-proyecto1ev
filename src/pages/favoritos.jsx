@@ -3,7 +3,7 @@ import { buscarProducto } from '../catalogo.js';
 import { TarjetaSimple } from '../components/Commerce.jsx';
 import { useStore } from '../store.jsx';
 
-// Migrada desde la plantilla heredada favoritos.html y public/js/favoritos.js (fase 3).
+// Migrada desde la plantilla heredada favoritos.html y public/js/favoritos.js (fase 3)
 export const title = 'OKIDOKEI · Favoritos';
 export const description = 'Tus relojes favoritos de OKIDOKEI.';
 
@@ -11,7 +11,7 @@ export default function Favoritos() {
     const store = useStore();
     const productos = store.favorites.map(buscarProducto).filter(Boolean);
 
-    // AÑADE TODOS LOS FAVORITOS AL CARRITO Y ABRE EL MINICARRITO.
+    // AÑADE TODOS LOS FAVORITOS AL CARRITO Y ABRE EL MINICARRITO
     function anadirTodos() {
         const identificadores = store.favorites;
         identificadores.forEach((identificador) => store.add(identificador, 1));

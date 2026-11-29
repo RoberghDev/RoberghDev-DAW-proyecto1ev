@@ -1,15 +1,15 @@
-// UTILIDADES COMPARTIDAS POR LAS PRUEBAS DE PARIDAD DE LA MIGRACIÓN.
+// UTILIDADES COMPARTIDAS POR LAS PRUEBAS DE PARIDAD DE LA MIGRACIÓN
 
-// SERIALIZA UN ELEMENTO A UN ÁRBOL COMPARABLE: ATRIBUTOS ORDENADOS Y TEXTO NORMALIZADO.
+// SERIALIZA UN ELEMENTO A UN ÁRBOL COMPARABLE: ATRIBUTOS ORDENADOS Y TEXTO NORMALIZADO
 // Se ignoran la marca de foto ausente (depende del tiempo de carga) y el año del pie;
-// el atributo style se compara por su valor CSS normalizado.
+// el atributo style se compara por su valor CSS normalizado
 export async function serializar(page, selector) {
   return page.evaluate(([sel, fuenteRutaAntigua]) => {
     const raiz = document.querySelector(sel);
     if (!raiz) return null;
     const copia = raiz.cloneNode(true);
     copia.normalize();
-    // RUTAS DE LA SPA TRADUCIDAS A SU FORMA ANTIGUA (VER rutaAntigua MÁS ABAJO).
+    // RUTAS DE LA SPA TRADUCIDAS A SU FORMA ANTIGUA (VER rutaAntigua MÁS ABAJO)
     const rutaAntigua = new Function('return ' + fuenteRutaAntigua)();
     const nodo = (n) => {
       if (n.nodeType === 3) {
@@ -20,12 +20,12 @@ export async function serializar(page, selector) {
       const atributos = {};
       [...n.attributes]
         .filter((a) => a.name !== 'data-falta')
-        // EL TAMAÑO DEL BÚFER DE LOS CANVAS LO FIJAN LOS SCRIPTS DE ANIMACIÓN SEGÚN EL MOMENTO DE CARGA.
+        // EL TAMAÑO DEL BÚFER DE LOS CANVAS LO FIJAN LOS SCRIPTS DE ANIMACIÓN SEGÚN EL MOMENTO DE CARGA
         .filter((a) => !(n.tagName === 'CANVAS' && (a.name === 'width' || a.name === 'height')))
         .sort((a, b) => a.name.localeCompare(b.name))
         .forEach((a) => {
           if (a.name === 'class') {
-            // SIN LA MARCA sin-foto PUEDE QUEDAR UN class VACÍO: TAMBIÉN DEPENDE DEL MOMENTO DE CARGA.
+            // SIN LA MARCA sin-foto PUEDE QUEDAR UN class VACÍO: TAMBIÉN DEPENDE DEL MOMENTO DE CARGA
             const clases = a.value.split(/\s+/).filter((c) => c && c !== 'sin-foto').join(' ');
             if (clases) atributos[a.name] = clases;
           }
@@ -41,7 +41,7 @@ export async function serializar(page, selector) {
 }
 
 // LAS INSTANTÁNEAS SE TOMARON CON LA WEB MULTIPÁGINA: LAS RUTAS DE LA SPA SE TRADUCEN A SU FORMA
-// ANTIGUA (/tienda#x → tienda.html#x, /producto/x → producto.html#x, / → index.html, /assets/… → assets/…).
+// ANTIGUA (/tienda#x → tienda.html#x, /producto/x → producto.html#x, / → index.html, /assets/… → assets/…)
 export function rutaAntigua(valor) {
   if (!valor.startsWith('/') || valor.startsWith('//')) return valor;
   if (valor.startsWith('/assets/') || valor.startsWith('/js/')) return valor.slice(1);
@@ -52,7 +52,7 @@ export function rutaAntigua(valor) {
   return ruta.slice(1) + '.html' + conFragmento;
 }
 
-// ESPERA A QUE LA PÁGINA ESTÉ MONTADA (CABECERA REACT) Y SIN PETICIONES PENDIENTES.
+// ESPERA A QUE LA PÁGINA ESTÉ MONTADA (CABECERA REACT) Y SIN PETICIONES PENDIENTES
 export async function abrir(page, ruta) {
   await page.goto(ruta);
   await page.locator('#siteHeader').waitFor();

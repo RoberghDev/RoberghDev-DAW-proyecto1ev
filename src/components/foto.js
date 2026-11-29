@@ -1,5 +1,5 @@
 // MARCA LAS IMÁGENES QUE NO SE CARGAN Y LIMPIA ESA MARCA SI SE RECUPERAN
-// (equivalente React de OKI.prepararFotos en public/js/comun.js).
+// (equivalente React de OKI.prepararFotos en public/js/comun.js)
 
 function marcarImagenAusente(imagen) {
     imagen.classList.add('sin-foto');
@@ -7,7 +7,7 @@ function marcarImagenAusente(imagen) {
 }
 
 export const eventosFoto = {
-    // AL MONTARSE, COMO prepararFotos: SI LA IMAGEN YA CONSTA COMO TERMINADA Y SIN PÍXELES, SE MARCA.
+    // AL MONTARSE, COMO prepararFotos: SI LA IMAGEN YA CONSTA COMO TERMINADA Y SIN PÍXELES, SE MARCA
     ref(imagen) {
         if (imagen && imagen.complete && imagen.naturalWidth === 0) marcarImagenAusente(imagen);
     },

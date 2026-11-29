@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { serializar } from './utils/dom.js';
 
-// Paridad de las partes comunes (cabecera, menú móvil, buscador, pie, minicarrito y aviso).
+// Paridad de las partes comunes (cabecera, menú móvil, buscador, pie, minicarrito y aviso)
 // Las instantáneas se generaron con la versión heredada (plantillas + comun.js) y fijan
-// el DOM exacto que debe producir la versión React.
+// el DOM exacto que debe producir la versión React
 
 const paginas = ['index', 'tienda', 'colecciones', 'producto', 'carrito', 'favoritos', 'cuenta', 'ayuda', 'journal', 'nosotros', 'legal'];
 const partes = ['#siteHeader', '#mnav', 'footer.footer', '#cart', '#toast'];
@@ -114,7 +114,7 @@ test('minicarrito y aviso: añadir, cambiar cantidades, foco y Escape', async ({
   await expect(page.locator('#cart')).toHaveAttribute('aria-hidden', 'true');
   await page.locator('#cartList [data-rm]').count();
 
-  // EL AVISO DESAPARECE A LOS 2,8 S Y CONSERVA SU TEXTO.
+  // EL AVISO DESAPARECE A LOS 2,8 S Y CONSERVA SU TEXTO
   await expect(page.locator('#toast')).not.toHaveClass(/show/, { timeout: 5000 });
   await expect(page.locator('#toast')).toHaveText('Heritage Acero añadido al carrito');
 });

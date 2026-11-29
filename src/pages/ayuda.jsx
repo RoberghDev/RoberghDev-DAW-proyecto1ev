@@ -1,6 +1,6 @@
 import React from 'react';
 import { ContactForm } from '../components/Forms.jsx';
-// Migrated from the original ayuda.html page markup.
+// Migrated from the original ayuda.html page markup
 export const title = 'OKIDOKEI · Ayuda';
 export const description = 'Contacto, envíos, devoluciones, garantía y preguntas frecuentes de OKIDOKEI.';
 export default function Ayuda() {

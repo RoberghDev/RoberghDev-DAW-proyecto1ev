@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { abrir, serializar, vigilarErrores } from './utils/dom.js';
 
-// FICHA DE PRODUCTO. Fijado con la versión heredada (producto.js) antes de migrarla.
+// FICHA DE PRODUCTO. Fijado con la versión heredada (producto.js) antes de migrarla
 
 const almacen = (page, clave) => page.evaluate((c) => JSON.parse(localStorage.getItem('okidokei.' + c)), clave);
 
@@ -76,7 +76,7 @@ test('producto: favorito de la ficha y acciones en relacionados', async ({ page 
   expect(await almacen(page, 'favoritos')).toEqual(['marine-acero', 'marine-caucho']);
   expect(await serializar(page, 'main')).toMatchSnapshot('producto-tras-acciones.json');
 
-  // AL CAMBIAR DE PRODUCTO, EL CORAZÓN DE LA FICHA REFLEJA EL NUEVO PRODUCTO.
+  // AL CAMBIAR DE PRODUCTO, EL CORAZÓN DE LA FICHA REFLEJA EL NUEVO PRODUCTO
   await page.locator('#pVariantes a[href="/producto/marine-caucho"]').click();
   await expect(page.locator('#pFav')).toHaveAttribute('data-fav', 'marine-caucho');
   await expect(page.locator('#pFav')).toHaveAttribute('aria-pressed', 'true');

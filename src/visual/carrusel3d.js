@@ -1,17 +1,17 @@
 import { COLECCIONES } from '../data.js';
 
-// MOTOR DEL CARRUSEL 3D DE LA PORTADA (antes la función iniciar3D de public/js/hero.js).
-// Mismos cálculos de cámara, arrastre, inercia, giro automático, polvo y animación de entrada.
+// MOTOR DEL CARRUSEL 3D DE LA PORTADA (antes la función iniciar3D de public/js/hero.js)
+// Mismos cálculos de cámara, arrastre, inercia, giro automático, polvo y animación de entrada
 // Diferencias: recibe sus dependencias (THREE, modelos, elementos del hero y las funciones elegir e
 // irAProducto, que abre la ficha al pulsar el reloj frontal)
-// y devuelve destruir() para no dejar animaciones, listeners ni recursos WebGL al desmontar.
-// Devuelve null (y marca no-webgl) si no se puede crear el renderer, como hacía hero.js.
-// CREA LA ESCENA 3D INTERACTIVA DEL CARRUSEL DE RELOJES.
+// y devuelve destruir() para no dejar animaciones, listeners ni recursos WebGL al desmontar
+// Devuelve null (y marca no-webgl) si no se puede crear el renderer, como hacía hero.js
+// CREA LA ESCENA 3D INTERACTIVA DEL CARRUSEL DE RELOJES
 export function iniciarCarrusel3D(opciones) {
     var THREE = opciones.THREE, modelos = opciones.relojes3d, hero = opciones.hero, canvas = opciones.canvas;
     var progreso = opciones.progreso, reducirMovimiento = opciones.reducirMovimiento, elegir = opciones.elegir, irAProducto = opciones.irAProducto;
     var cantidadColecciones = COLECCIONES.length;
-    // TODO LO QUE SE REGISTRA AQUÍ SE RETIRA EN destruir().
+    // TODO LO QUE SE REGISTRA AQUÍ SE RETIRA EN destruir()
     var controlador = new AbortController(), raf = 0, destruido = false;
     var escuchar = function (objetivo, tipo, funcion) { objetivo.addEventListener(tipo, funcion, { signal: controlador.signal }); };
     var STEP = Math.PI * 2 / cantidadColecciones, RADIO = 4.6;
@@ -31,7 +31,7 @@ export function iniciarCarrusel3D(opciones) {
     var actual = 0, objetivo = 0, vel = 0, arrastrando = false, x0 = 0, obj0 = 0, ultX = 0, ultT = 0, velArrastre = 0, movido = 0;
     var autoT = 0, ultimaAccion = -1e9, encima = false, modo360 = false, intro = reducirMovimiento ? 1 : 0;
     var px = 0, py = 0, tpx = 0, tpy = 0, frente = 0;
-    // NORMALIZA UN ÍNDICE PARA QUE PERMANEZCA DENTRO DEL CARRUSEL.
+    // NORMALIZA UN ÍNDICE PARA QUE PERMANEZCA DENTRO DEL CARRUSEL
     var mod = function (i) { return ((i % cantidadColecciones) + cantidadColecciones) % cantidadColecciones; };
 
     var polvo = (function () {
@@ -63,7 +63,7 @@ export function iniciarCarrusel3D(opciones) {
     });
 
     var W = 1, H = 1, D = 13, alturaCam = 1;
-    // AJUSTA EL RENDERER Y LA CÁMARA AL TAMAÑO DEL HERO.
+    // AJUSTA EL RENDERER Y LA CÁMARA AL TAMAÑO DEL HERO
     function tamano() {
         var r = hero.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
         renderer.setSize(W, H, false);
@@ -77,7 +77,7 @@ export function iniciarCarrusel3D(opciones) {
     tamano();
     var observadorTamano = new ResizeObserver(tamano); observadorTamano.observe(hero);
 
-    // DESPLAZA EL CARRUSEL HACIA LA COLECCIÓN INDICADA.
+    // DESPLAZA EL CARRUSEL HACIA LA COLECCIÓN INDICADA
     function irA(indiceColeccion) {
         var base = Math.round(objetivo), dif = mod(indiceColeccion - mod(base));
         if (dif > cantidadColecciones / 2) dif -= cantidadColecciones;
@@ -86,7 +86,7 @@ export function iniciarCarrusel3D(opciones) {
     }
 
     var ray = new THREE.Raycaster(), ndcV = new THREE.Vector2();
-    // DEVUELVE EL ÍNDICE DEL RELOJ BAJO LAS COORDENADAS INDICADAS.
+    // DEVUELVE EL ÍNDICE DEL RELOJ BAJO LAS COORDENADAS INDICADAS
     function tocado(coordenadaX, coordenadaY) {
         var r = canvas.getBoundingClientRect();
         ndcV.set((coordenadaX - r.left) / r.width * 2 - 1, -((coordenadaY - r.top) / r.height) * 2 + 1);
@@ -94,12 +94,12 @@ export function iniciarCarrusel3D(opciones) {
         var hit = ray.intersectObjects(carrusel.children, true)[0];
         return hit ? hit.object.userData.index : -1;
     }
-    // INICIA EL ARRASTRE DEL CARRUSEL AL PULSAR SOBRE EL CANVAS.
+    // INICIA EL ARRASTRE DEL CARRUSEL AL PULSAR SOBRE EL CANVAS
     escuchar(canvas, 'pointerdown', function (eventoPuntero) {
         arrastrando = true; movido = 0; x0 = ultX = eventoPuntero.clientX; ultT = performance.now(); obj0 = objetivo; velArrastre = 0;
         canvas.setPointerCapture(eventoPuntero.pointerId); ultimaAccion = performance.now();
     });
-    // ACTUALIZA LA ROTACIÓN DEL CARRUSEL Y EL SEGUIMIENTO DEL PUNTERO.
+    // ACTUALIZA LA ROTACIÓN DEL CARRUSEL Y EL SEGUIMIENTO DEL PUNTERO
     escuchar(canvas, 'pointermove', function (eventoPuntero) {
         var r = canvas.getBoundingClientRect();
         tpx = (eventoPuntero.clientX - r.left) / r.width * 2 - 1; tpy = (eventoPuntero.clientY - r.top) / r.height * 2 - 1;
@@ -112,7 +112,7 @@ export function iniciarCarrusel3D(opciones) {
             canvas.style.cursor = tocado(eventoPuntero.clientX, eventoPuntero.clientY) >= 0 ? 'pointer' : 'grab';
         }
     });
-    // FINALIZA EL ARRASTRE O ABRE EL PRODUCTO AL HACER CLIC EN UN RELOJ.
+    // FINALIZA EL ARRASTRE O ABRE EL PRODUCTO AL HACER CLIC EN UN RELOJ
     escuchar(canvas, 'pointerup', function (eventoPuntero) {
         if (!arrastrando) return; arrastrando = false;
         if (movido < 6) {
@@ -124,23 +124,23 @@ export function iniciarCarrusel3D(opciones) {
         objetivo = Math.round(objetivo - velArrastre * 0.9);
         ultimaAccion = performance.now(); autoT = 0;
     });
-    // DETIENE EL ARRASTRE SI EL DISPOSITIVO CANCELA EL GESTO.
+    // DETIENE EL ARRASTRE SI EL DISPOSITIVO CANCELA EL GESTO
     escuchar(canvas, 'pointercancel', function () { arrastrando = false; objetivo = Math.round(objetivo); });
-    // PAUSA LA ROTACIÓN AUTOMÁTICA MIENTRAS EL PUNTERO ESTÁ SOBRE EL HERO.
+    // PAUSA LA ROTACIÓN AUTOMÁTICA MIENTRAS EL PUNTERO ESTÁ SOBRE EL HERO
     escuchar(hero, 'pointerenter', function () { encima = true; });
-    // REANUDA EL ESTADO DE REPOSO AL SALIR EL PUNTERO DEL HERO.
+    // REANUDA EL ESTADO DE REPOSO AL SALIR EL PUNTERO DEL HERO
     escuchar(hero, 'pointerleave', function () { encima = false; tpx = 0; tpy = 0; });
 
     var visible = true, corriendo = false;
-    // PAUSA O REANUDA EL RENDER SEGÚN LA VISIBILIDAD DEL HERO.
+    // PAUSA O REANUDA EL RENDER SEGÚN LA VISIBILIDAD DEL HERO
     var observadorVisibilidad = new IntersectionObserver(function (entradas) { visible = entradas[0].isIntersecting; if (visible) arrancar(); }, { threshold: 0.01 }); observadorVisibilidad.observe(hero);
-    // REANUDA EL RENDER CUANDO CAMBIA LA VISIBILIDAD DE LA PESTAÑA.
+    // REANUDA EL RENDER CUANDO CAMBIA LA VISIBILIDAD DE LA PESTAÑA
     escuchar(document, 'visibilitychange', arrancar);
 
     var reloj = new THREE.Clock();
-    // APLICA UNA CURVA DE SUAVIZADO A LA ANIMACIÓN DE ENTRADA.
+    // APLICA UNA CURVA DE SUAVIZADO A LA ANIMACIÓN DE ENTRADA
     var suave = function (progreso) { return 1 - Math.pow(1 - progreso, 4); };
-    // ACTUALIZA Y RENDERIZA UN FRAME DE LA ESCENA 3D.
+    // ACTUALIZA Y RENDERIZA UN FRAME DE LA ESCENA 3D
     function frame() {
         if (destruido || !visible || document.hidden) { corriendo = false; return; }
         raf = requestAnimationFrame(frame);
@@ -184,13 +184,13 @@ export function iniciarCarrusel3D(opciones) {
         camera.lookAt(px * 0.2, alturaCam, 0);
         renderer.render(scene, camera);
     }
-    // INICIA EL BUCLE DE ANIMACIÓN SI LA ESCENA ESTÁ DISPONIBLE Y VISIBLE.
+    // INICIA EL BUCLE DE ANIMACIÓN SI LA ESCENA ESTÁ DISPONIBLE Y VISIBLE
     function arrancar() {
         if (destruido || corriendo || !visible || document.hidden || !relojes.length) return;
         corriendo = true; reloj.getDelta(); raf = requestAnimationFrame(frame);
     }
 
-    // DETIENE LA ANIMACIÓN, RETIRA LISTENERS Y OBSERVERS Y LIBERA LOS RECURSOS WEBGL.
+    // DETIENE LA ANIMACIÓN, RETIRA LISTENERS Y OBSERVERS Y LIBERA LOS RECURSOS WEBGL
     function destruir() {
         destruido = true;
         cancelAnimationFrame(raf);

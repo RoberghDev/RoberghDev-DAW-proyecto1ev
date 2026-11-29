@@ -97,7 +97,7 @@ var PRODUCTOS = [
 var TEXTOS_CAJA = { cobre: 'Cobre', acero: 'Acero', negro: 'Acero negro' };
 var TEXTOS_CORREA = { piel: 'Piel', acero: 'Brazalete de acero', caucho: 'Caucho' };
 
-// BUSCA UN PRODUCTO POR SU IDENTIFICADOR.
+// BUSCA UN PRODUCTO POR SU IDENTIFICADOR
 function buscarProducto(identificadorProducto) {
     for (var indiceProducto = 0; indiceProducto < PRODUCTOS.length; indiceProducto++) {
         if (PRODUCTOS[indiceProducto].id === identificadorProducto) return PRODUCTOS[indiceProducto];
@@ -105,7 +105,7 @@ function buscarProducto(identificadorProducto) {
     return null;
 }
 
-// BUSCA UNA COLECCIÓN POR SU IDENTIFICADOR.
+// BUSCA UNA COLECCIÓN POR SU IDENTIFICADOR
 function buscarColeccion(identificadorColeccion) {
     for (var indiceColeccion = 0; indiceColeccion < COLECCIONES.length; indiceColeccion++) {
         if (COLECCIONES[indiceColeccion].id === identificadorColeccion) return COLECCIONES[indiceColeccion];
@@ -113,25 +113,25 @@ function buscarColeccion(identificadorColeccion) {
     return null;
 }
 
-// DEVUELVE LOS PRODUCTOS PERTENECIENTES A UNA COLECCIÓN.
+// DEVUELVE LOS PRODUCTOS PERTENECIENTES A UNA COLECCIÓN
 function productosDe(identificadorColeccion) {
     return PRODUCTOS.filter(function (producto) { return producto.coleccion === identificadorColeccion; });
 }
 
-// CONSTRUYE LA RUTA DE LA FOTOGRAFÍA INDICADA PARA UN PRODUCTO.
+// CONSTRUYE LA RUTA DE LA FOTOGRAFÍA INDICADA PARA UN PRODUCTO
 // SI EL PRODUCTO VIENE DE LA API CON imagenUrl (FIREBASE STORAGE), LA FOTO PRINCIPAL ES ESA;
-// SI NO, SE USA LA FOTO LOCAL DE public/assets/relojes.
+// SI NO, SE USA LA FOTO LOCAL DE public/assets/relojes
 function fotoProducto(producto, numeroFotografia) {
     if (producto.imagenUrl && !(numeroFotografia > 1)) return producto.imagenUrl;
     return '/assets/relojes/' + producto.id + (numeroFotografia > 1 ? '-' + numeroFotografia : '') + '.jpg';
 }
 
-// FORMATEA UN PRECIO CON SEPARADOR DE MILES Y SÍMBOLO DE EURO.
+// FORMATEA UN PRECIO CON SEPARADOR DE MILES Y SÍMBOLO DE EURO
 function precioTexto(precio) {
     return String(precio).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 }
 
-// GENERA EL RESUMEN TÉCNICO BREVE DE UN PRODUCTO.
+// GENERA EL RESUMEN TÉCNICO BREVE DE UN PRODUCTO
 function resumenProducto(producto) {
     return producto.movimiento + ' · ' + TEXTOS_CAJA[producto.caja] + ' · ' + producto.mm + ' mm';
 }

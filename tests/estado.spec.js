@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-// Regresión del estado compartido (carrito, favoritos y sesión).
-// El comportamiento de referencia es el de las páginas heredadas.
+// Regresión del estado compartido (carrito, favoritos y sesión)
+// El comportamiento de referencia es el de las páginas heredadas
 
 const leerAlmacen = (page, clave) =>
   page.evaluate((c) => JSON.parse(localStorage.getItem('okidokei.' + c)), clave);
 
-// ABRE UNA PÁGINA (HEREDADA O YA MIGRADA) Y ESPERA A QUE ESTÉ LISTA.
+// ABRE UNA PÁGINA (HEREDADA O YA MIGRADA) Y ESPERA A QUE ESTÉ LISTA
 async function abrirPagina(page, ruta) {
   await page.goto(ruta);
   await page.locator('#siteHeader').waitFor();
@@ -125,14 +125,14 @@ test('el estado se conserva al navegar y al recargar', async ({ page }) => {
   await page.keyboard.press('Escape');
   await page.locator('[data-fav="marine-acero"]').first().click();
 
-  // NAVEGACIÓN INTERNA (SIN RECARGA): LA CABECERA Y LA PÁGINA DE DESTINO VEN EL MISMO ESTADO.
+  // NAVEGACIÓN INTERNA (SIN RECARGA): LA CABECERA Y LA PÁGINA DE DESTINO VEN EL MISMO ESTADO
   await page.getByRole('link', { name: /^Carrito/ }).click();
   await expect(page).toHaveURL(/\/carrito$/);
   await expect(page.locator('#cartBtn [data-count="carrito"]')).toHaveText('1');
   await expect(page.locator('#favBtn [data-count="favoritos"]')).toHaveText('1');
   await expect(page.locator('#cartRows .row-item')).toHaveCount(1);
 
-  // RECARGA: EL ESTADO PERSISTE EN localStorage.
+  // RECARGA: EL ESTADO PERSISTE EN localStorage
   await page.evaluate(() => {
     localStorage.setItem('okidokei.carrito', JSON.stringify([{ id: 'marine-acero', qty: 1 }, { id: 'origine', qty: 1 }]));
   });

@@ -10,7 +10,7 @@ import '../css/hero.css';
 import '../css/pages.css';
 import '../css/responsive.css';
 
-// PUNTO ÚNICO DE MONTAJE DE LA SPA (index.html → #root).
+// PUNTO ÚNICO DE MONTAJE DE LA SPA (index.html → #root)
 createRoot(document.getElementById('root')).render(
 	<BrowserRouter>
 		<App />

@@ -5,16 +5,17 @@ import { useStore } from '../store.jsx';
 import IconSprite from './IconSprite.jsx';
 import { eventosFoto } from './foto.js';
 import { useNavegar } from '../navegacion.js';
+import { datosDeSesion } from '../sesion.js';
 
 // PARTES COMUNES DEL SITIO. Reproducen exactamente el HTML de las plantillas heredadas
-// y el comportamiento que antes aportaba public/js/comun.js.
+// y el comportamiento que antes aportaba public/js/comun.js
 
 function Icon({ name }) { return <svg className="icon" aria-hidden="true"><use href={`#i-${name}`} /></svg>; }
 
-// NORMALIZA TEXTO PARA COMPARAR BÚSQUEDAS SIN DIFERENCIAR ACENTOS NI MAYÚSCULAS.
+// NORMALIZA TEXTO PARA COMPARAR BÚSQUEDAS SIN DIFERENCIAR ACENTOS NI MAYÚSCULAS
 function normalizarTexto(texto) { return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 
-// FILTRA LOS PRODUCTOS DE LA API QUE COINCIDEN CON EL TEXTO BUSCADO.
+// FILTRA LOS PRODUCTOS DE LA API QUE COINCIDEN CON EL TEXTO BUSCADO
 function buscarRelojes(texto) {
   const consulta = normalizarTexto(texto.trim());
   return productosCatalogo().filter((producto) => {
@@ -28,7 +29,7 @@ export function Header({ page }) {
   const navegar = useNavegar();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  // EL LEGADO NO PINTA RESULTADOS HASTA QUE SE ABRE EL BUSCADOR POR PRIMERA VEZ.
+  // EL LEGADO NO PINTA RESULTADOS HASTA QUE SE ABRE EL BUSCADOR POR PRIMERA VEZ
   const [searchPainted, setSearchPainted] = useState(false);
   const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
@@ -43,7 +44,7 @@ export function Header({ page }) {
     return () => window.removeEventListener('scroll', scroll);
   }, []);
   useEffect(() => {
-    // CIERRA LOS PANELES ABIERTOS AL PULSAR ESCAPE.
+    // CIERRA LOS PANELES ABIERTOS AL PULSAR ESCAPE
     const escape = (event) => { if (event.key === 'Escape') { setCartOpen(false); setMenuOpen(false); setSearchOpen(false); } };
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
@@ -51,15 +52,19 @@ export function Header({ page }) {
   useEffect(() => { if (searchOpen) searchInputRef.current.focus(); }, [searchOpen]);
   useEffect(() => { if (menuOpen) firstMenuLinkRef.current.focus(); }, [menuOpen]);
 
-  // SE RECALCULA TAMBIÉN CUANDO LLEGA EL CATÁLOGO DE LA API.
+  // SE RECALCULA TAMBIÉN CUANDO LLEGA EL CATÁLOGO DE LA API
   const catalogo = store.catalogo.productos;
   const results = useMemo(() => buscarRelojes(query), [query, catalogo]);
-  // LA FICHA DE PRODUCTO SE MARCA COMO PARTE DE LA TIENDA.
+  // LA FICHA DE PRODUCTO SE MARCA COMO PARTE DE LA TIENDA
   const activa = page === 'producto' ? 'tienda' : page;
   const current = (name) => activa === name ? { 'aria-current': 'page' } : {};
   const cartCount = store.cartCount;
   const favCount = store.favorites.length;
   const user = store.user;
+  // ROL DE QUIEN HA INICIADO SESIÓN. Solo decide si el menú móvil enseña Usuarios (ADMIN):
+  // el backend es quien protege los datos. En escritorio se llega a Incidencias y Usuarios desde Mi cuenta
+  const rol = user ? datosDeSesion()?.rol : null;
+  const esAdmin = rol === 'ADMIN';
 
   return <>
     <IconSprite />
@@ -77,7 +82,6 @@ export function Header({ page }) {
           </div>
           <a href="/nosotros" {...current('nosotros')}>Nosotros</a>
           <a href="/journal" {...current('journal')}>Journal</a>
-          <a href="/incidencias" {...current('incidencias')}>Incidencias</a>
         </nav>
         <a className="brand" href="/" aria-label="OKIDOKEI, ir al inicio">
           <svg className="brand-mark" aria-hidden="true"><use href="#emblem" /></svg>
@@ -123,6 +127,7 @@ export function Header({ page }) {
         <a href="/carrito" {...current('carrito')}>Carrito</a>
         <a href="/cuenta" {...current('cuenta')}>Mi cuenta</a>
         <a href="/incidencias" {...current('incidencias')}>Incidencias</a>
+        {esAdmin && <a href="/usuarios" {...current('usuarios')}>Usuarios</a>}
         <a href="/ayuda" {...current('ayuda')}>Ayuda</a>
       </nav>
     </div>
@@ -156,10 +161,10 @@ export function Footer() {
   </footer>;
 }
 
-// LÍNEA DEL MINICARRITO (MISMO HTML QUE GENERABA comun.js).
+// LÍNEA DEL MINICARRITO (MISMO HTML QUE GENERABA comun.js)
 function DrawerLine({ line }) {
   const store = useStore(); const product = buscarProducto(line.id);
-  if (!product) return null; // EL CATÁLOGO DE LA API TODAVÍA NO HA LLEGADO.
+  if (!product) return null; // EL CATÁLOGO DE LA API TODAVÍA NO HA LLEGADO
   return <div className="cart-item" data-id={line.id}>
     <a href={`/producto/${product.id}`} className="cart-thumb foto"><img src={fotoProducto(product)} alt="" data-foto="" {...eventosFoto} /></a>
     <div><h3><a href={`/producto/${product.id}`}>{product.nombre}</a></h3><p className="unit">{precioTexto(product.precio)}</p>
@@ -176,7 +181,7 @@ export function CartDrawer() {
   const previousFocusRef = useRef(null);
   useEffect(() => {
     if (cartOpen) {
-      // GUARDA EL ELEMENTO AL QUE DEVOLVER EL FOCO Y ENFOCA EL BOTÓN DE CIERRE.
+      // GUARDA EL ELEMENTO AL QUE DEVOLVER EL FOCO Y ENFOCA EL BOTÓN DE CIERRE
       previousFocusRef.current = document.activeElement;
       closeButtonRef.current.focus();
     } else if (previousFocusRef.current) {

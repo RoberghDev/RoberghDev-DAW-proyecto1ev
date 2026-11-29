@@ -31,7 +31,7 @@ for (const [path, heading] of pages) {
 }
 
 // ANCLAS: CON REACT ROUTER LA PÁGINA BAJA A LA SECCIÓN, TANTO AL NAVEGAR DESDE UN ENLACE COMO AL
-// ABRIR LA URL DIRECTAMENTE (ANTES DE LA FASE 5 NO OCURRÍA: EL CONTENIDO SE PINTABA DESPUÉS DE CARGAR).
+// ABRIR LA URL DIRECTAMENTE (ANTES DE LA FASE 5 NO OCURRÍA: EL CONTENIDO SE PINTABA DESPUÉS DE CARGAR)
 test('los enlaces con ancla llevan a su sección', async ({ page }) => {
   await page.goto('/');
   await page.locator('footer a[href="/legal#privacidad"]').click();
@@ -41,12 +41,12 @@ test('los enlaces con ancla llevan a su sección', async ({ page }) => {
   await page.goto('/nosotros#taller');
   await expect(page.locator('#taller')).toBeInViewport();
 
-  // URL ANTIGUA CON ANCLA: SE REDIRIGE Y TAMBIÉN BAJA A LA SECCIÓN.
+  // URL ANTIGUA CON ANCLA: SE REDIRIGE Y TAMBIÉN BAJA A LA SECCIÓN
   await page.goto('/ayuda.html#garantia');
   await expect(page).toHaveURL(/\/ayuda#garantia$/);
   await expect(page.locator('#garantia')).toBeInViewport();
 
-  // ANCLA DENTRO DE LA MISMA PÁGINA.
+  // ANCLA DENTRO DE LA MISMA PÁGINA
   await page.goto('/colecciones');
   await page.locator('.subnav a[href="#luna"]').click();
   await expect(page).toHaveURL(/\/colecciones#luna$/);

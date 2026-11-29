@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { abrir, estadoConDatos, serializar, vigilarErrores } from './utils/dom.js';
 
 // PARIDAD DEL CONTENIDO DE CADA PÁGINA (<main>). Las instantáneas se generaron con la
-// versión heredada (plantilla + scripts de public/js) antes de migrar cada página a React.
+// versión heredada (plantilla + scripts de public/js) antes de migrar cada página a React
 
 const rutas = [
   ['index', '/'],

@@ -1,5 +1,5 @@
 import React from 'react';
-// Migrated from the original legal.html page markup.
+// Migrated from the original legal.html page markup
 export const title = 'OKIDOKEI · Legal';
 export const description = 'Aviso legal, privacidad y cookies de OKIDOKEI.';
 export default function Legal() {

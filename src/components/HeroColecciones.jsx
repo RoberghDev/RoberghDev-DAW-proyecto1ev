@@ -5,9 +5,9 @@ import { crearRelojes3D } from '../visual/relojes3d.js';
 import { cargarThree } from '../visual/three.js';
 import { useNavegar } from '../navegacion.js';
 
-// HERO DE LA PORTADA CON EL CARRUSEL 3D DE COLECCIONES (antes public/js/hero.js).
+// HERO DE LA PORTADA CON EL CARRUSEL 3D DE COLECCIONES (antes public/js/hero.js)
 // Mismo HTML que la plantilla; la colección activa, las pestañas, los textos y el botón de giro
-// son estado React, y el motor 3D se crea al montar y se destruye al desmontar.
+// son estado React, y el motor 3D se crea al montar y se destruye al desmontar
 
 const cantidadColecciones = COLECCIONES.length;
 const normalizar = (indice) => ((indice % cantidadColecciones) + cantidadColecciones) % cantidadColecciones;
@@ -17,7 +17,7 @@ function marcarSinWebgl() { document.documentElement.classList.add('no-webgl'); 
 
 export default function HeroColecciones() {
   const [indice, setIndice] = useState(0);
-  // HASTA LA PRIMERA SELECCIÓN, LAS PESTAÑAS CONSERVAN LOS tabindex INICIALES DE LA PLANTILLA.
+  // HASTA LA PRIMERA SELECCIÓN, LAS PESTAÑAS CONSERVAN LOS tabindex INICIALES DE LA PLANTILLA
   const [seleccionUsada, setSeleccionUsada] = useState(false);
   const [cambios, setCambios] = useState(0);
   const [giro, setGiro] = useState(false);
@@ -35,7 +35,7 @@ export default function HeroColecciones() {
   const navegarRef = useRef(navegar);
   navegarRef.current = navegar;
 
-  // CAMBIA LA COLECCIÓN ACTIVA Y SINCRONIZA EL CONTENIDO Y EL CARRUSEL 3D.
+  // CAMBIA LA COLECCIÓN ACTIVA Y SINCRONIZA EL CONTENIDO Y EL CARRUSEL 3D
   const elegir = useCallback((indiceColeccion, origen) => {
     indiceColeccion = normalizar(indiceColeccion);
     const cambiaSeleccion = indiceColeccion !== indiceRef.current;
@@ -52,7 +52,7 @@ export default function HeroColecciones() {
   const elegirRef = useRef(elegir);
   elegirRef.current = elegir;
 
-  // REINICIA LA ANIMACIÓN DEL TÍTULO Y DEL SUBTÍTULO EN CADA CAMBIO DE COLECCIÓN.
+  // REINICIA LA ANIMACIÓN DEL TÍTULO Y DEL SUBTÍTULO EN CADA CAMBIO DE COLECCIÓN
   useLayoutEffect(() => {
     if (!cambios) return;
     const titulo = tituloRef.current, sub = subRef.current;
@@ -61,7 +61,7 @@ export default function HeroColecciones() {
     titulo.classList.add('animate'); sub.classList.add('animate');
   }, [cambios]);
 
-  // CREA EL MOTOR 3D (SI HAY WEBGL) Y LO LIBERA AL DESMONTAR.
+  // CREA EL MOTOR 3D (SI HAY WEBGL) Y LO LIBERA AL DESMONTAR
   useEffect(() => {
     let cancelado = false, relojes3d = null, motor = null;
     cargarThree().then((THREE) => {
@@ -79,7 +79,7 @@ export default function HeroColecciones() {
         irAProducto: (id) => navegarRef.current(`/producto/${id}`)
       });
       motorRef.current = motor;
-      // SI SE ELIGIÓ OTRA COLECCIÓN O SE ACTIVÓ EL GIRO ANTES DE QUE CARGARA THREE.JS, SE APLICA AHORA.
+      // SI SE ELIGIÓ OTRA COLECCIÓN O SE ACTIVÓ EL GIRO ANTES DE QUE CARGARA THREE.JS, SE APLICA AHORA
       if (motor && indiceRef.current !== 0) motor.irA(indiceRef.current);
       if (motor && giroRef.current) motor.girar360(true);
     }, () => { if (!cancelado) marcarSinWebgl(); });
@@ -103,7 +103,7 @@ export default function HeroColecciones() {
                 {COLECCIONES.map((item, i) => <button key={item.id} ref={(boton) => { pestanasRef.current[i] = boton; }} className="hero-tab" type="button" role="tab" aria-selected={String(i === indice)} tabIndex={tabIndexDe(i)} data-tab={i}
                     onClick={() => elegir(i, 'ui')}
                     onKeyDown={(evento) => {
-                      // PERMITE CAMBIAR ENTRE PESTAÑAS CON LAS FLECHAS DEL TECLADO.
+                      // PERMITE CAMBIAR ENTRE PESTAÑAS CON LAS FLECHAS DEL TECLADO
                       if (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft') {
                         evento.preventDefault();
                         const siguiente = (i + (evento.key === 'ArrowRight' ? 1 : -1) + cantidadColecciones) % cantidadColecciones;
@@ -124,7 +124,7 @@ export default function HeroColecciones() {
             <div className="hero-actions">
                 <a className="hero-model" id="heroModel" href={`/producto/${principal.id}`}><span className="spec" id="heroSpec">{resumenProducto(principal)}</span><span className="price" id="heroPrice">{precioTexto(principal.precio)}</span></a>
                 <button className="round-btn" id="spinBtn" type="button" aria-pressed={String(giro)} aria-label="Girar el reloj 360 grados" onClick={() => {
-                  // ACTIVA O DESACTIVA EL GIRO CONTINUO DEL RELOJ SELECCIONADO.
+                  // ACTIVA O DESACTIVA EL GIRO CONTINUO DEL RELOJ SELECCIONADO
                   const activo = !giro;
                   setGiro(activo);
                   if (motorRef.current) motorRef.current.girar360(activo);

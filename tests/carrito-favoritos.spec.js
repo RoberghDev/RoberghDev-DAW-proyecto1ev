@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { abrir, serializar, vigilarErrores } from './utils/dom.js';
 
-// PÁGINAS DE CARRITO Y FAVORITOS. Fijado con la versión heredada (carrito.js y favoritos.js).
+// PÁGINAS DE CARRITO Y FAVORITOS. Fijado con la versión heredada (carrito.js y favoritos.js)
 
 const almacen = (page, clave) => page.evaluate((c) => JSON.parse(localStorage.getItem('okidokei.' + c)), clave);
 
@@ -49,7 +49,7 @@ test('carrito: botón vaciar y sincronización con el minicarrito', async ({ pag
   const errores = vigilarErrores(page);
   await sembrar(page, { carrito: [{ id: 'origine', qty: 1 }] });
   await abrir(page, '/carrito.html');
-  // UN CAMBIO EN EL MINICARRITO SE REFLEJA EN LA PÁGINA.
+  // UN CAMBIO EN EL MINICARRITO SE REFLEJA EN LA PÁGINA
   await page.locator('#cartRows [data-q="1"]').click();
   await expect(page.locator('#cartList .qty span')).toHaveText('2');
   await page.locator('#cartClear').click();

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { vigilarErrores } from './utils/dom.js';
 
 // FASE 5: SPA CON REACT ROUTER. Cada ruta funciona al cargarla directamente y al navegar dentro de la
-// web; las URLs antiguas *.html se redirigen; navegar a otra página reinicia la interfaz como antes.
+// web; las URLs antiguas *.html se redirigen; navegar a otra página reinicia la interfaz como antes
 
 const rutas = [
   ['/', 'ESQUELETO', 'OKIDOKEI · Relojería online'],
@@ -50,7 +50,7 @@ test('las URLs antiguas y desconocidas tienen una redirección definida', async 
     await expect(page).toHaveURL(new RegExp(nueva.replace(/\//g, '\\/').replace('#', '\\#') + '$'));
     await expect(page.locator('main')).toBeVisible();
   }
-  // LA REDIRECCIÓN NO DEJA LA URL ANTIGUA EN EL HISTORIAL.
+  // LA REDIRECCIÓN NO DEJA LA URL ANTIGUA EN EL HISTORIAL
   await page.goto('/');
   await page.goto('/tienda.html');
   await page.goBack();
@@ -105,19 +105,19 @@ test('ir a otra página reinicia la interfaz; cambiar solo el # no', async ({ pa
   await page.locator('#fCaja').selectOption('cobre');
   await expect(page.locator('#shopCount')).toHaveText('5 relojes');
 
-  // ENLACE A /tienda#novedades DESDE LA TIENDA: SOLO CAMBIA EL FRAGMENTO → SE CONSERVA LA CAJA.
+  // ENLACE A /tienda#novedades DESDE LA TIENDA: SOLO CAMBIA EL FRAGMENTO → SE CONSERVA LA CAJA
   await page.locator('footer a[href="/tienda#novedades"]').click();
   await expect(page.locator('#shopTitle')).toHaveText('Novedades');
   await expect(page.locator('#fCaja')).toHaveValue('cobre');
   await expect(page.locator('#shopCount')).toHaveText('2 relojes');
 
-  // ENLACE A /tienda: EQUIVALE A CARGAR LA PÁGINA DE NUEVO → FILTROS INICIALES.
+  // ENLACE A /tienda: EQUIVALE A CARGAR LA PÁGINA DE NUEVO → FILTROS INICIALES
   await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Tienda' }).click();
   await expect(page).toHaveURL(/\/tienda$/);
   await expect(page.locator('#fCaja')).toHaveValue('todas');
   await expect(page.locator('#shopCount')).toHaveText('12 relojes');
 
-  // EL MINICARRITO ABIERTO SE CIERRA AL IR A OTRA PÁGINA, Y EL CARRITO SE CONSERVA.
+  // EL MINICARRITO ABIERTO SE CIERRA AL IR A OTRA PÁGINA, Y EL CARRITO SE CONSERVA
   await page.locator('[data-add="origine"]').first().click();
   await expect(page.locator('#cart')).toHaveClass(/open/);
   await page.locator('#cart a[href="/carrito"]').click();

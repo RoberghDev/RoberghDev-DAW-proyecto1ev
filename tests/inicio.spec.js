@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { abrir, rutaAntigua, serializar, vigilarErrores } from './utils/dom.js';
 
-// PORTADA. Fijado con la versión heredada (plantilla index.html + comun.js + scripts 3D).
-// El WebGL por software hace estas pruebas lentas: se triplica su tiempo límite.
+// PORTADA. Fijado con la versión heredada (plantilla index.html + comun.js + scripts 3D)
+// El WebGL por software hace estas pruebas lentas: se triplica su tiempo límite
 test.slow();
 
 const almacen = (page, clave) => page.evaluate((c) => JSON.parse(localStorage.getItem('okidokei.' + c)), clave);
 
-// ESTADO VISIBLE DEL HERO (TEXTOS, ENLACES Y PESTAÑAS) TRAS CADA ACCIÓN.
+// ESTADO VISIBLE DEL HERO (TEXTOS, ENLACES Y PESTAÑAS) TRAS CADA ACCIÓN
 async function estadoHero(page) {
   const estado = await page.evaluate(() => ({
     titulo: document.querySelector('#heroTitle').textContent,
@@ -46,7 +46,7 @@ test('inicio: el hero cambia de colección con pestañas, flechas y teclado', as
   await expect(page.locator('#heroTitle')).toHaveText('ESQUELETO');
   pasos.tecladoDerecha = await estadoHero(page);
   pasos.foco = await page.evaluate(() => document.activeElement.getAttribute('data-tab'));
-  // CLIC FORZADO: CON EL 3D ANIMANDO SIN GPU, EL BOTÓN NUNCA SE DA POR «ESTABLE» A TIEMPO.
+  // CLIC FORZADO: CON EL 3D ANIMANDO SIN GPU, EL BOTÓN NUNCA SE DA POR «ESTABLE» A TIEMPO
   await page.locator('#spinBtn').click({ force: true });
   await expect(page.locator('#spinBtn')).toHaveAttribute('aria-pressed', 'true');
   pasos.girar = await estadoHero(page);
@@ -57,10 +57,10 @@ test('inicio: el hero cambia de colección con pestañas, flechas y teclado', as
 test('inicio: canvas 3D y de engranajes activos', async ({ page }) => {
   const errores = vigilarErrores(page);
   await abrir(page, '/');
-  // UN CANVAS MIDE 300 PX POR DEFECTO: SUPERARLO INDICA QUE EL RENDERER YA AJUSTÓ SU TAMAÑO.
+  // UN CANVAS MIDE 300 PX POR DEFECTO: SUPERARLO INDICA QUE EL RENDERER YA AJUSTÓ SU TAMAÑO
   await expect.poll(() => page.evaluate(() => document.querySelector('#hero3d').width), { timeout: 30_000 }).toBeGreaterThan(300);
   const estado = await page.evaluate(() => ({
-    // EL CANVAS DEL HERO TIENE UN CONTEXTO WEBGL ACTIVO (ANTES SE COMPROBABA EL GLOBAL window.OKI3D).
+    // EL CANVAS DEL HERO TIENE UN CONTEXTO WEBGL ACTIVO (ANTES SE COMPROBABA EL GLOBAL window.OKI3D)
     webgl: Boolean(document.querySelector('#hero3d').getContext('webgl2') || document.querySelector('#hero3d').getContext('webgl')),
     sinWebgl: document.documentElement.classList.contains('no-webgl'),
     heroCanvas: document.querySelector('#hero3d').width > 0,

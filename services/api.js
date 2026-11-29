@@ -1,18 +1,18 @@
 // const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 const API_URL = 'https://daw-proyecto1ev-backend.onrender.com/api';
 
-// LARGO MÁXIMO DEL MOTIVO QUE SE ENSEÑA AL USUARIO.
+// LARGO MÁXIMO DEL MOTIVO QUE SE ENSEÑA AL USUARIO
 const MAXIMO_MOTIVO = 80;
 
 // CREA EL ERROR DE UNA RESPUESTA FALLIDA: el mensaje en español según el código HTTP
 // y, detrás, el motivo que manda el backend, pero SOLO si es un texto corto
 // ("se debe iniciar sesión"). Si el backend devuelve una página HTML (Express lo hace
-// con las rutas que no existen) o un texto largo, se enseña solo el mensaje general.
+// con las rutas que no existen) o un texto largo, se enseña solo el mensaje general
 async function errorDeLaApi(respuesta, mensajesPorEstado, mensajePorDefecto) {
     const mensaje = mensajesPorEstado[respuesta.status] || `${mensajePorDefecto} (${respuesta.status}).`;
     let motivo = '';
     try {
-        // NO SE MIRA EL content-type: Express marca como text/html hasta un res.send("texto").
+        // NO SE MIRA EL content-type: Express marca como text/html hasta un res.send("texto")
         const texto = await respuesta.text();
         try {
             const datos = JSON.parse(texto);
@@ -21,14 +21,14 @@ async function errorDeLaApi(respuesta, mensajesPorEstado, mensajePorDefecto) {
             motivo = texto;
         }
     } catch {
-        // SIN CUERPO LEGIBLE: SE QUEDA SOLO EL MENSAJE GENERAL.
+        // SIN CUERPO LEGIBLE: SE QUEDA SOLO EL MENSAJE GENERAL
     }
     motivo = String(motivo).trim();
     const motivoCorto = motivo && motivo.length <= MAXIMO_MOTIVO && !motivo.includes('<');
     return new Error(motivoCorto ? `${mensaje} Motivo: ${motivo}.` : mensaje);
 }
 
-// ENVÍA LAS CREDENCIALES AL ENDPOINT DE INICIO DE SESIÓN.
+// ENVÍA LAS CREDENCIALES AL ENDPOINT DE INICIO DE SESIÓN
 async function login(correoElectronico, contrasena) {
     const respuesta = await fetch(`${API_URL}/usuarios/login`, {
         method: 'POST',
@@ -57,7 +57,7 @@ async function login(correoElectronico, contrasena) {
     return datos;
 }
 
-// ENVÍA LOS DATOS DEL FORMULARIO AL ENDPOINT DE REGISTRO.
+// ENVÍA LOS DATOS DEL FORMULARIO AL ENDPOINT DE REGISTRO
 async function registrarNuevoUsuario(nombreUsuario, contrasena, correo, telefono) {
     const respuesta = await fetch(`${API_URL}/usuarios/registro`, {
         method: 'POST',
@@ -125,9 +125,9 @@ async function buscarProductosPorID(idProducto) {
     }
 }
 
-// RECIBE LAS INCIDENCIAS (TICKETS) DEL USUARIO QUE HA INICIADO SESIÓN.
-// El token va en la cabecera Authorization: así el backend sabe quién pide los datos.
-// PENDIENTE EN EL BACKEND: crear la ruta GET /tickets/misTickets (con verificarToken).
+// RECIBE LAS INCIDENCIAS (TICKETS) DEL USUARIO QUE HA INICIADO SESIÓN
+// El token va en la cabecera Authorization: así el backend sabe quién pide los datos
+// PENDIENTE EN EL BACKEND: crear la ruta GET /tickets/misTickets (con verificarToken)
 async function verMisTickets(token) {
     const respuesta = await fetch(`${API_URL}/tickets/misTickets`, {
         headers: { Authorization: `Bearer ${token}` }
@@ -143,8 +143,8 @@ async function verMisTickets(token) {
     throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al obtener las incidencias');
 }
 
-// CREA UNA INCIDENCIA (TICKET) PARA UN RELOJ.
-// Se envía también el token para cuando el backend proteja la ruta con verificarToken.
+// CREA UNA INCIDENCIA (TICKET) PARA UN RELOJ
+// Se envía también el token para cuando el backend proteja la ruta con verificarToken
 async function crearTicket(token, idUsuario, idProducto, incidencia) {
     const respuesta = await fetch(`${API_URL}/tickets/crearTicket`, {
         method: 'POST',
@@ -166,8 +166,8 @@ async function crearTicket(token, idUsuario, idProducto, incidencia) {
     throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al crear la incidencia');
 }
 
-// RECIBE TODAS LAS INCIDENCIAS (TICKETS) DE TODOS LOS USUARIOS. PARA MOD Y ADMIN.
-// PENDIENTE EN EL BACKEND: hoy la ruta solo deja pasar a ADMIN (verificarRol("ADMIN")).
+// RECIBE TODAS LAS INCIDENCIAS (TICKETS) DE TODOS LOS USUARIOS. PARA MOD Y ADMIN
+// PENDIENTE EN EL BACKEND: hoy la ruta solo deja pasar a ADMIN (verificarRol("ADMIN"))
 async function verTodosLosTickets(token) {
     const respuesta = await fetch(`${API_URL}/tickets/verTodos`, {
         headers: { Authorization: `Bearer ${token}` }
@@ -184,7 +184,7 @@ async function verTodosLosTickets(token) {
 }
 
 // CAMBIA UNA INCIDENCIA (TICKET). "cambios" es un objeto con los campos a modificar,
-// por ejemplo { estado: 'en curso' } o { asignarme: true }. Devuelve el ticket ya actualizado.
+// por ejemplo { estado: 'en curso' } o { asignarme: true }. Devuelve el ticket ya actualizado
 async function editarUnTicket(token, idTicket, cambios) {
     const respuesta = await fetch(`${API_URL}/tickets/editarUno/${idTicket}`, {
         method: 'PATCH',
@@ -208,7 +208,7 @@ async function editarUnTicket(token, idTicket, cambios) {
 }
 
 // ELIMINA UNA INCIDENCIA (TICKET). En el backend lo pueden hacer MOD y ADMIN;
-// en el frontend solo se le enseña el botón al ADMIN.
+// en el frontend solo se le enseña el botón al ADMIN
 async function eliminarTicket(token, idTicket) {
     const respuesta = await fetch(`${API_URL}/tickets/eliminaUno/${idTicket}`, {
         method: 'DELETE',
@@ -227,7 +227,53 @@ async function eliminarTicket(token, idTicket) {
     throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al eliminar la incidencia');
 }
 
+// RECIBE TODOS LOS USUARIOS REGISTRADOS. SOLO PARA ADMIN
+// PENDIENTE EN EL BACKEND: crear la ruta GET /usuarios/verTodos (con verificarToken y verificarRol("ADMIN"))
+// Debe devolver un array de usuarios SIN la contraseña: { _id, nombreUsuario, email, numTlf, rol, createdAt }
+async function verTodosLosUsuarios(token) {
+    const respuesta = await fetch(`${API_URL}/usuarios/verTodos`, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+
+    if (respuesta.ok) return await respuesta.json();
+
+    const mensajesPorEstado = {
+        401: 'El servidor no ha podido verificar tu sesión.',
+        403: 'No tienes permiso para ver los usuarios.',
+        404: 'Todavía no se pueden consultar los usuarios.',
+        500: 'Error interno del servidor.'
+    };
+    throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al obtener los usuarios');
+}
+
+// CAMBIA EL ROL DE UN USUARIO ('USER', 'MOD' O 'ADMIN'). SOLO PARA ADMIN
+// PENDIENTE EN EL BACKEND: crear la ruta PATCH /usuarios/cambiarRol/:id que reciba { rol }
+// y devuelva el usuario ya actualizado (sin la contraseña)
+async function cambiarRolUsuario(token, idUsuario, rol) {
+    const respuesta = await fetch(`${API_URL}/usuarios/cambiarRol/${idUsuario}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ rol })
+    });
+
+    if (respuesta.ok) return await respuesta.json();
+
+    const mensajesPorEstado = {
+        400: 'El rol indicado no es válido.',
+        401: 'El servidor no ha podido verificar tu sesión.',
+        403: 'No tienes permiso para cambiar roles.',
+        404: 'Este usuario ya no existe.',
+        500: 'El servidor no pudo guardar el cambio.'
+    };
+    throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al cambiar el rol');
+}
+
 export {
+    verTodosLosUsuarios,
+    cambiarRolUsuario,
     login,
     registrarNuevoUsuario,
     verTodosLosProductos,

@@ -1,21 +1,21 @@
 import { PRODUCTOS, buscarColeccion, buscarProducto as buscarProductoLocal } from './data.js';
 import { verTodosLosProductos } from '../services/api.js';
 
-// CATÁLOGO DE PRODUCTOS DE LA API (GET /api/productos/verTodos).
-// Se descarga UNA sola vez y lo comparten la tienda, la ficha, el buscador, el carrito y los favoritos.
-// Las colecciones (textos, modelos 3D del hero) siguen en src/data.js porque la API no las tiene.
+// CATÁLOGO DE PRODUCTOS DE LA API (GET /api/productos/verTodos)
+// Se descarga UNA sola vez y lo comparten la tienda, la ficha, el buscador, el carrito y los favoritos
+// Las colecciones (textos, modelos 3D del hero) siguen en src/data.js porque la API no las tiene
 // Si un id no está en la API, se busca en src/data.js: así siguen funcionando los enlaces
-// editoriales de la portada y de colecciones (que apuntan a ids como 'heritage-cobre').
+// editoriales de la portada y de colecciones (que apuntan a ids como 'heritage-cobre')
 
 let productos = [];
 let estado = 'pendiente'; // 'pendiente' | 'cargando' | 'listo' | 'error'
 let error = null;
 let peticion = null;
 
-// AVISA A LA PÁGINA DE QUE EL CATÁLOGO HA CAMBIADO (EL StoreProvider ESCUCHA ESTE EVENTO).
+// AVISA A LA PÁGINA DE QUE EL CATÁLOGO HA CAMBIADO (EL StoreProvider ESCUCHA ESTE EVENTO)
 function avisarCambio() { document.dispatchEvent(new CustomEvent('oki:catalogo')); }
 
-// DEDUCE LA CAJA Y LA CORREA A PARTIR DE LOS TEXTOS (LA API NO TIENE ESOS CAMPOS).
+// DEDUCE LA CAJA Y LA CORREA A PARTIR DE LOS TEXTOS (LA API NO TIENE ESOS CAMPOS)
 function deducirCaja(texto) {
     return texto.includes('negro') ? 'negro' : texto.includes('cobre') ? 'cobre' : 'acero';
 }
@@ -24,8 +24,8 @@ function deducirCorrea(texto) {
     if (texto.includes('caucho') || texto.includes('silicona') || texto.includes('resina')) return 'caucho';
     return 'acero';
 }
-// LA API GUARDA LA COLECCIÓN CON MAYÚSCULA ('Heritage'); LA WEB USA EL ID EN MINÚSCULAS ('heritage').
-// SI NO VIENE O NO ES VÁLIDA, SE DEDUCE DEL TEXTO COMO ANTES.
+// LA API GUARDA LA COLECCIÓN CON MAYÚSCULA ('Heritage'); LA WEB USA EL ID EN MINÚSCULAS ('heritage')
+// SI NO VIENE O NO ES VÁLIDA, SE DEDUCE DEL TEXTO COMO ANTES
 function deducirColeccion(item, texto) {
     const coleccion = String(item.coleccion || '').toLowerCase();
     if (buscarColeccion(coleccion)) return coleccion;
@@ -35,7 +35,7 @@ function deducirColeccion(item, texto) {
     return 'heritage';
 }
 
-// CONVIERTE UN PRODUCTO DE LA API A LA FORMA QUE USAN LAS TARJETAS Y LA FICHA.
+// CONVIERTE UN PRODUCTO DE LA API A LA FORMA QUE USAN LAS TARJETAS Y LA FICHA
 export function normalizarProducto(item, indice = 0) {
     const materiales = item.materiales || '';
     const texto = `${item.nombreProducto || item.nombre || ''} ${item.descripcion || ''} ${materiales}`.toLowerCase();
@@ -70,13 +70,13 @@ export function normalizarProducto(item, indice = 0) {
     };
 }
 
-// ACEPTA UN ARRAY O UN OBJETO { productos } / { data } Y LO NORMALIZA.
+// ACEPTA UN ARRAY O UN OBJETO { productos } / { data } Y LO NORMALIZA
 export function normalizarProductos(datos) {
     const lista = Array.isArray(datos) ? datos : datos?.productos || datos?.data || [];
     return lista.map(normalizarProducto);
 }
 
-// DESCARGA EL CATÁLOGO (SOLO LA PRIMERA VEZ; LAS SIGUIENTES DEVUELVE LA MISMA PROMESA).
+// DESCARGA EL CATÁLOGO (SOLO LA PRIMERA VEZ; LAS SIGUIENTES DEVUELVE LA MISMA PROMESA)
 export function cargarCatalogo() {
     if (peticion) return peticion;
     estado = 'cargando';
@@ -90,35 +90,35 @@ export function cargarCatalogo() {
         .catch((errorCarga) => {
             estado = 'error';
             error = errorCarga.message;
-            peticion = null; // PERMITE REINTENTAR MÁS TARDE.
+            peticion = null; // PERMITE REINTENTAR MÁS TARDE
         })
         .finally(avisarCambio);
     return peticion;
 }
 
-// ESTADO ACTUAL DEL CATÁLOGO, PARA PINTAR "CARGANDO…" O EL ERROR.
+// ESTADO ACTUAL DEL CATÁLOGO, PARA PINTAR "CARGANDO…" O EL ERROR
 export function estadoCatalogo() { return { productos, estado, error }; }
 
-// TODOS LOS PRODUCTOS DE LA API.
+// TODOS LOS PRODUCTOS DE LA API
 export function productosCatalogo() { return productos; }
 
-// PRODUCTOS DE LA API DE UNA COLECCIÓN.
+// PRODUCTOS DE LA API DE UNA COLECCIÓN
 export function productosDe(identificadorColeccion) {
     return productos.filter((producto) => producto.coleccion === identificadorColeccion);
 }
 
-// BUSCA UN PRODUCTO POR ID: PRIMERO EN LA API Y, SI NO ESTÁ, EN src/data.js.
+// BUSCA UN PRODUCTO POR ID: PRIMERO EN LA API Y, SI NO ESTÁ, EN src/data.js
 export function buscarProducto(identificador) {
     return productos.find((producto) => producto.id === identificador) || buscarProductoLocal(identificador);
 }
 
 // ¿SE PUEDE CONSERVAR ESTE ID EN EL CARRITO / FAVORITOS? Mientras el catálogo no se haya cargado
-// bien no se sabe, así que se conserva (si no, al recargar la página se perderían los de la API).
+// bien no se sabe, así que se conserva (si no, al recargar la página se perderían los de la API)
 export function existeProducto(identificador) {
     return estado !== 'listo' || Boolean(buscarProducto(identificador));
 }
 
-// AÑADE AL CATÁLOGO UN PRODUCTO DESCARGADO APARTE (GET /api/productos/:id).
+// AÑADE AL CATÁLOGO UN PRODUCTO DESCARGADO APARTE (GET /api/productos/:id)
 export function registrarProducto(producto) {
     if (productos.some((existente) => existente.id === producto.id)) return;
     productos = [...productos, producto];

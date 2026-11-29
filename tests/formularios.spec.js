@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { abrir, serializar, vigilarErrores } from './utils/dom.js';
 
-// COMPORTAMIENTO DE LOS FORMULARIOS DE NEWSLETTER Y CONTACTO.
-// Fijado con la versión heredada (comun.js y ayuda.js) antes de migrarlos a React.
+// COMPORTAMIENTO DE LOS FORMULARIOS DE NEWSLETTER Y CONTACTO
+// Fijado con la versión heredada (comun.js y ayuda.js) antes de migrarlos a React
 
 for (const [nombre, ruta] of [['journal', '/journal.html'], ['index', '/']]) {
   test(`newsletter de ${nombre}: validación, foco, confirmación y reseteo`, async ({ page }) => {
@@ -67,7 +67,7 @@ test('contacto de ayuda: validaciones en orden, foco, confirmación y reseteo', 
   await page.locator('#cPedido').fill('A-123');
   await enviar.click();
   await expect(mensaje).toHaveText('Marca la casilla de privacidad para enviar el mensaje.');
-  // AQUÍ EL LEGADO NO MUEVE EL FOCO: SE QUEDA EN EL BOTÓN PULSADO.
+  // AQUÍ EL LEGADO NO MUEVE EL FOCO: SE QUEDA EN EL BOTÓN PULSADO
   await expect(enviar).toBeFocused();
   expect(await serializar(page, '#contactForm')).toMatchSnapshot('contacto-error.json');
 

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { abrir, serializar, vigilarErrores } from './utils/dom.js';
 
-// FILTROS, ORDENACIÓN Y URL DE LA TIENDA. Fijado con la versión heredada (tienda.js).
+// FILTROS, ORDENACIÓN Y URL DE LA TIENDA. Fijado con la versión heredada (tienda.js)
 
 async function estadoTienda(page) {
   return page.evaluate(() => {

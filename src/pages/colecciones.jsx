@@ -6,9 +6,9 @@ import { eventosFoto } from '../components/foto.js';
 
 const dosCifras = (numero) => String(numero).padStart(2, '0');
 
-// FICHA DE UNA COLECCIÓN, GENERADA DESDE EL CATÁLOGO ÚNICO (src/data.js).
+// FICHA DE UNA COLECCIÓN, GENERADA DESDE EL CATÁLOGO ÚNICO (src/data.js)
 // Los datos técnicos y la foto son los de su reloj principal (src/data.js, contenido editorial);
-// los modelos y el precio "desde" salen de los productos de la API de esa colección.
+// los modelos y el precio "desde" salen de los productos de la API de esa colección
 function SeccionColeccion({ coleccion, numero }) {
   const principal = buscarProducto(coleccion.principal);
   const modelos = productosDe(coleccion.id);
@@ -26,11 +26,11 @@ function SeccionColeccion({ coleccion, numero }) {
     </div>
   </section>;
 }
-// Migrated from the original colecciones.html page markup.
+// Migrated from the original colecciones.html page markup
 export const title = 'OKIDOKEI · Colecciones';
 export const description = 'Las seis colecciones de OKIDOKEI: Esqueleto, Heritage, Marine, Noir, Luna y Origine.';
 export default function Colecciones() {
-  useStore(); // SE VUELVE A PINTAR CUANDO LLEGA EL CATÁLOGO DE LA API.
+  useStore(); // SE VUELVE A PINTAR CUANDO LLEGA EL CATÁLOGO DE LA API
   return (
 <main>
 

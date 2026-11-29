@@ -1,6 +1,6 @@
 import React from 'react';
 import { eventosFoto } from '../components/foto.js';
-// Migrada desde la plantilla heredada nosotros.html (fase 3).
+// Migrada desde la plantilla heredada nosotros.html (fase 3)
 export const title = 'OKIDOKEI · Nosotros';
 export const description = 'La historia de OKIDOKEI, nuestro taller y los servicios de relojería.';
 export default function Nosotros() {

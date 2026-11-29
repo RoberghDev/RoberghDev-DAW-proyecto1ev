@@ -44,7 +44,7 @@ export default [
   {
     files: ['src/visual/relojes3d.js'],
     rules: {
-      // The dial renderer intentionally skips the 3 o'clock marker.
+      // The dial renderer intentionally skips the 3 o'clock marker
       'no-empty': 'off'
     }
   }

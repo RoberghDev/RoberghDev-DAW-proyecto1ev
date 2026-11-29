@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 
 const CORREO_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// NEWSLETTER (PORTADA Y JOURNAL). Mismo HTML y validación que comun.js.
+// NEWSLETTER (PORTADA Y JOURNAL). Mismo HTML y validación que comun.js
 export function NewsletterForm() {
   const [message, setMessage] = useState('');
   const emailRef = useRef(null);
@@ -27,7 +27,7 @@ export function NewsletterForm() {
   </form>;
 }
 
-// CONTACTO (AYUDA). Mismo HTML y validación que public/js/ayuda.js.
+// CONTACTO (AYUDA). Mismo HTML y validación que public/js/ayuda.js
 export function ContactForm() {
   const [message, setMessage] = useState('');
   function submit(event) {

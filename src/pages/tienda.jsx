@@ -4,14 +4,14 @@ import { useLocation, useNavigate } from 'react-router';
 import { ProductCard } from '../components/Commerce.jsx';
 import { useStore } from '../store.jsx';
 
-// Migrada desde la plantilla heredada tienda.html y public/js/tienda.js (fase 3).
+// Migrada desde la plantilla heredada tienda.html y public/js/tienda.js (fase 3)
 export const title = 'OKIDOKEI · Tienda';
 export const description = 'Todos los relojes OKIDOKEI: filtra por colección, caja y correa.';
 
 const FILTROS_INICIALES = { coleccion: 'todas', caja: 'todas', correa: 'todas', novedades: false, orden: 'destacados' };
 const CHIPS = [{ id: 'todas', nombre: 'Todas' }, ...COLECCIONES];
 
-// RESTAURA COLECCIÓN Y NOVEDADES DESDE EL FRAGMENTO DE LA URL (EL RESTO DE FILTROS SE CONSERVA).
+// RESTAURA COLECCIÓN Y NOVEDADES DESDE EL FRAGMENTO DE LA URL (EL RESTO DE FILTROS SE CONSERVA)
 function filtrosDesdeDireccion(filtros) {
     const fragmento = window.location.hash.slice(1);
     let coleccion = 'todas';
@@ -29,7 +29,7 @@ function coincide(producto, filtros) {
         (!filtros.novedades || Boolean(producto.nuevo));
 }
 
-// ORDENA TODO EL CATÁLOGO (TAMBIÉN LAS TARJETAS OCULTAS), PARTIENDO SIEMPRE DEL ORDEN ORIGINAL.
+// ORDENA TODO EL CATÁLOGO (TAMBIÉN LAS TARJETAS OCULTAS), PARTIENDO SIEMPRE DEL ORDEN ORIGINAL
 function ordenar(orden, productos) {
     return productos.slice().sort((a, b) => {
         if (orden === 'precio-asc') return a.precio - b.precio;
@@ -41,17 +41,17 @@ function ordenar(orden, productos) {
 
 export default function Tienda() {
     const [filtros, setFiltros] = useState(() => filtrosDesdeDireccion(FILTROS_INICIALES));
-    // PRODUCTOS DE LA API: LOS CARGA UNA VEZ EL StoreProvider (src/catalogo.js) Y LOS COMPARTE.
+    // PRODUCTOS DE LA API: LOS CARGA UNA VEZ EL StoreProvider (src/catalogo.js) Y LOS COMPARTE
     const { productos, estado, error: errorCatalogo } = useStore().catalogo;
     const cargando = estado === 'pendiente' || estado === 'cargando';
     const error = estado === 'error' ? errorCatalogo : null;
     const novedadesRef = useRef(null);
 
-    // LA CASILLA SE SINCRONIZA POR PROPIEDAD (COMO tienda.js), SIN ESCRIBIR EL ATRIBUTO checked.
+    // LA CASILLA SE SINCRONIZA POR PROPIEDAD (COMO tienda.js), SIN ESCRIBIR EL ATRIBUTO checked
     useEffect(() => { if (novedadesRef.current) novedadesRef.current.checked = filtros.novedades; }, [filtros.novedades]);
 
     // ACTUALIZA LOS FILTROS SI CAMBIA EL FRAGMENTO DE LA URL DESDE FUERA (ENLACE, ATRÁS/ADELANTE…),
-    // COMO EL hashchange DE tienda.js. LOS CAMBIOS QUE ESCRIBE LA PROPIA TIENDA SE IGNORAN.
+    // COMO EL hashchange DE tienda.js. LOS CAMBIOS QUE ESCRIBE LA PROPIA TIENDA SE IGNORAN
     const location = useLocation();
     const navigate = useNavigate();
     const primeraVez = useRef(true);
@@ -61,7 +61,7 @@ export default function Tienda() {
         setFiltros(filtrosDesdeDireccion);
     }, [location.hash]);
 
-    // APLICA UN CAMBIO DEL USUARIO Y REFLEJA COLECCIÓN O NOVEDADES EN LA URL (SIN AÑADIR HISTORIAL).
+    // APLICA UN CAMBIO DEL USUARIO Y REFLEJA COLECCIÓN O NOVEDADES EN LA URL (SIN AÑADIR HISTORIAL)
     function cambiar(nuevos) {
         setFiltros(nuevos);
         const fragmento = nuevos.coleccion !== 'todas' ? '#' + nuevos.coleccion : nuevos.novedades ? '#novedades' : '';

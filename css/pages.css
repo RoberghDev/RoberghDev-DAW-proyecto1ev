@@ -1373,8 +1373,10 @@
 
 .acc-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 18px;
+    max-width: 560px;
+    margin-inline: auto;
 }
 
 .acc-form {
@@ -1399,11 +1401,17 @@
     font-size: 15px;
 }
 
+.acc-form > .link-arrow {
+    align-self: flex-start;
+}
+
 .acc-note {
     margin-top: 18px;
     font-size: 13px;
     color: var(--muted-on-dark);
-    max-width: 80ch;
+    max-width: 560px;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .acc-panel {
@@ -1659,7 +1667,7 @@
     border: 1px solid var(--line-dark);
 }
 
-/* FONDO OSCURO DETRÁS DEL MODAL: LO PINTA EL NAVEGADOR Y SE ESTILA CON ::backdrop. */
+/* FONDO OSCURO DETRÁS DEL MODAL: LO PINTA EL NAVEGADOR Y SE ESTILA CON ::backdrop */
 .inc-modal::backdrop {
     background: rgba(0, 0, 0, .7);
 }
@@ -1747,3 +1755,25 @@
     background: var(--danger);
     color: var(--black);
 }
+
+.req {
+    color: var(--copper);
+    cursor: help;
+}
+
+/* ───── USUARIOS (/usuarios, SOLO ADMIN) ───── */
+.usr-filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .usr-filtros {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* EL DESPLEGABLE DE ROL SE TIÑE SEGÚN EL ROL ACTUAL */
+.inc-tabla .inc-select[data-rol="ADMIN"] { color: var(--copper-hi); }
+.inc-tabla .inc-select[data-rol="MOD"] { color: var(--copper); }

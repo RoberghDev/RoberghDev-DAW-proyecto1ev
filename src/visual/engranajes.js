@@ -1,8 +1,8 @@
-// ANIMACIÓN 2D DE ENGRANAJES DE LA PORTADA (antes public/js/engranajes.js).
+// ANIMACIÓN 2D DE ENGRANAJES DE LA PORTADA (antes public/js/engranajes.js)
 // Mismo dibujo y animación; ahora se inicia sobre un canvas concreto y devuelve destruir()
-// para retirar observers y el requestAnimationFrame al desmontar el componente.
+// para retirar observers y el requestAnimationFrame al desmontar el componente
 
-// PREPARA Y ANIMA LOS ENGRANAJES EN EL CANVAS INDICADO.
+// PREPARA Y ANIMA LOS ENGRANAJES EN EL CANVAS INDICADO
 export function iniciarEngranajes(canvasEngranajes) {
     var reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ctx = canvasEngranajes.getContext('2d'), W = 0, H = 0, dpr = 1, fondo = null, sprites = [], visible = false, raf = 0, t0 = performance.now();
@@ -22,7 +22,7 @@ export function iniciarEngranajes(canvasEngranajes) {
         por[d.id] = d;
     });
 
-    // CALCULA LA POSICIÓN ANGULAR DE CADA ENGRANAJE.
+    // CALCULA LA POSICIÓN ANGULAR DE CADA ENGRANAJE
     function angulos(t) {
         var A = {};
         A.g1 = 0.16 * t;
@@ -30,14 +30,14 @@ export function iniciarEngranajes(canvasEngranajes) {
         var q = por.g3p; A.g3 = -(por.g2.N / q.N) * (A.g2 - q.phi) + q.phi + Math.PI + Math.PI / q.N;
         return A;
     }
-    // CREA EL DEGRADADO METÁLICO USADO PARA DIBUJAR LAS PIEZAS.
+    // CREA EL DEGRADADO METÁLICO USADO PARA DIBUJAR LAS PIEZAS
     function metal(contexto, radio, tipo) {
         var g = contexto.createConicGradient ? contexto.createConicGradient(0.6, 0, 0) : contexto.createLinearGradient(-radio, -radio, radio, radio);
         var stops = tipo === 'steel' ? ['#f4f4f4', '#8f9093', '#e9eaeb', '#6e6f72', '#f4f4f4'] : tipo === 'cu-dark' ? ['#b97a52', '#5d331c', '#a9693f', '#4e2a16', '#b97a52'] : ['#f7cfae', '#b06c42', '#efbb93', '#8a4b28', '#f7cfae'];
         stops.forEach(function (s, i) { g.addColorStop(i / (stops.length - 1), s); });
         return g;
     }
-    // DIBUJA LA GEOMETRÍA DE UNA RUEDA DENTADA.
+    // DIBUJA LA GEOMETRÍA DE UNA RUEDA DENTADA
     function rueda(contexto, definicionRueda) {
         var N = definicionRueda.N, rp = definicionRueda.rp * H, m = MOD * H, ra = rp + m * 0.95, rf = rp - m * 1.15, p = Math.PI * 2 / N;
         contexto.beginPath();
@@ -62,7 +62,7 @@ export function iniciarEngranajes(canvasEngranajes) {
         return { ra: ra, rf: rf, rp: rp };
     }
 
-    // GENERA LOS CANVAS EN CACHÉ QUE REPRESENTAN CADA ENGRANAJE.
+    // GENERA LOS CANVAS EN CACHÉ QUE REPRESENTAN CADA ENGRANAJE
     function prepararRuedas() {
         sprites = defs.map(function (d) {
             var rp = d.rp * H * dpr, size = Math.ceil((rp + MOD * H * dpr * 2) * 2 + 40 * dpr);
@@ -79,7 +79,7 @@ export function iniciarEngranajes(canvasEngranajes) {
         });
     }
 
-    // CREA EL FONDO TEXTURIZADO DEL MECANISMO.
+    // CREA EL FONDO TEXTURIZADO DEL MECANISMO
     function prepararFondo() {
         var c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr;
         var x = c.getContext('2d');
@@ -99,14 +99,14 @@ export function iniciarEngranajes(canvasEngranajes) {
         x.fillStyle = v; x.fillRect(0, 0, c.width, c.height);
         fondo = c;
     }
-    // DIBUJA UN RUBÍ DECORATIVO EN LA POSICIÓN INDICADA.
+    // DIBUJA UN RUBÍ DECORATIVO EN LA POSICIÓN INDICADA
     function rubi(x, y, radio) {
         ctx.beginPath(); ctx.arc(x, y, radio * 1.7, 0, Math.PI * 2); ctx.fillStyle = metal(ctx, radio * 2, 'cu'); ctx.fill();
         var g = ctx.createRadialGradient(x - radio * 0.35, y - radio * 0.35, 0, x, y, radio);
         g.addColorStop(0, '#ff8aa0'); g.addColorStop(0.35, '#c0123a'); g.addColorStop(1, '#4a0010');
         ctx.beginPath(); ctx.arc(x, y, radio, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
     }
-    // DIBUJA UN PUENTE METÁLICO A PARTIR DE UNA SERIE DE PUNTOS.
+    // DIBUJA UN PUENTE METÁLICO A PARTIR DE UNA SERIE DE PUNTOS
     function puente(puntos, grosor) {
         ctx.save();
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -119,7 +119,7 @@ export function iniciarEngranajes(canvasEngranajes) {
         ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(236,190,150,.55)'; ctx.stroke();
         ctx.restore();
     }
-    // DIBUJA UN FRAME COMPLETO DE LOS ENGRANAJES Y EL VOLANTE.
+    // DIBUJA UN FRAME COMPLETO DE LOS ENGRANAJES Y EL VOLANTE
     function dibujar(t) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
@@ -156,25 +156,25 @@ export function iniciarEngranajes(canvasEngranajes) {
             ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(0.7); ctx.fillStyle = '#2a2a2a'; ctx.fillRect(-0.02 * H, -0.003 * H, 0.04 * H, 0.006 * H); ctx.restore();
         });
     }
-    // REDIMENSIONA EL CANVAS Y REGENERA SUS TEXTURAS.
+    // REDIMENSIONA EL CANVAS Y REGENERA SUS TEXTURAS
     function tamano() {
         var rectanguloCanvas = canvasEngranajes.getBoundingClientRect(); if (!rectanguloCanvas.width || !rectanguloCanvas.height) return;
         dpr = Math.min(window.devicePixelRatio || 1, 2); W = rectanguloCanvas.width; H = rectanguloCanvas.height;
         canvasEngranajes.width = Math.round(W * dpr); canvasEngranajes.height = Math.round(H * dpr);
         prepararFondo(); prepararRuedas(); dibujar((performance.now() - t0) / 1000);
     }
-    // MANTIENE LA ANIMACIÓN ACTIVA MIENTRAS EL CANVAS SEA VISIBLE.
+    // MANTIENE LA ANIMACIÓN ACTIVA MIENTRAS EL CANVAS SEA VISIBLE
     function bucle() { if (!visible) { raf = 0; return; } dibujar((performance.now() - t0) / 1000); raf = requestAnimationFrame(bucle); }
-    // REGENERA LAS TEXTURAS CUANDO CAMBIA EL TAMAÑO DEL CANVAS.
+    // REGENERA LAS TEXTURAS CUANDO CAMBIA EL TAMAÑO DEL CANVAS
     var observadorTamano = new ResizeObserver(tamano); observadorTamano.observe(canvasEngranajes);
     var observadorVisibilidad = null;
     if (!reducirMovimiento && 'IntersectionObserver' in window) {
-        // INICIA LA ANIMACIÓN CUANDO LOS ENGRANAJES ENTRAN EN PANTALLA.
+        // INICIA LA ANIMACIÓN CUANDO LOS ENGRANAJES ENTRAN EN PANTALLA
         observadorVisibilidad = new IntersectionObserver(function (entradas) { visible = entradas[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(bucle); });
         observadorVisibilidad.observe(canvasEngranajes);
     }
 
-    // DETIENE LA ANIMACIÓN Y RETIRA LOS OBSERVERS.
+    // DETIENE LA ANIMACIÓN Y RETIRA LOS OBSERVERS
     return function destruir() {
         visible = false;
         cancelAnimationFrame(raf); raf = 0;

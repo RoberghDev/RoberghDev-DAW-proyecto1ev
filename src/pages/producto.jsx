@@ -7,15 +7,15 @@ import { useStore } from '../store.jsx';
 import { buscarProductosPorID } from '../../services/api.js';
 import { buscarProducto, normalizarProducto, productosCatalogo, registrarProducto } from '../catalogo.js';
 
-// Migrada desde la plantilla heredada producto.html y public/js/producto.js (fase 3).
+// Migrada desde la plantilla heredada producto.html y public/js/producto.js (fase 3)
 export const title = 'OKIDOKEI · Reloj';
 export const description = 'Ficha del reloj: fotos, precio y especificaciones.';
 
-// LIMITA LA CANTIDAD ENTRE 1 Y 9 (TEXTO NO NUMÉRICO O VACÍO CUENTA COMO 1).
+// LIMITA LA CANTIDAD ENTRE 1 Y 9 (TEXTO NO NUMÉRICO O VACÍO CUENTA COMO 1)
 const limitarCantidad = (valor) => Math.max(1, Math.min(9, valor));
 
 // IMAGEN PRINCIPAL Y MINIATURAS. Las miniaturas cuya imagen falla se eliminan; el bloque solo se
-// muestra si, tras cargar o fallar alguna, quedan al menos dos.
+// muestra si, tras cargar o fallar alguna, quedan al menos dos
 function Galeria({ producto }) {
     const [foto, setFoto] = useState(1);
     const [fallidas, setFallidas] = useState([]);
@@ -34,10 +34,10 @@ function FilaEspecificacion({ nombre, valor }) {
     return <tr><th scope="row">{nombre}</th><td>{valor}</td></tr>;
 }
 
-// CARGA EL PRODUCTO DE LA RUTA (/producto/:id) Y, CUANDO LO TIENE, PINTA LA FICHA.
-// - Sin id: el primer reloj del catálogo de la API (si la API falla, el primero de data.js).
-// - Id que ya está en el catálogo (API) o en data.js (enlaces editoriales): se pinta directamente.
-// - Cualquier otro id (catálogo aún cargando, producto nuevo…): se pide a GET /api/productos/:id.
+// CARGA EL PRODUCTO DE LA RUTA (/producto/:id) Y, CUANDO LO TIENE, PINTA LA FICHA
+// - Sin id: el primer reloj del catálogo de la API (si la API falla, el primero de data.js)
+// - Id que ya está en el catálogo (API) o en data.js (enlaces editoriales): se pinta directamente
+// - Cualquier otro id (catálogo aún cargando, producto nuevo…): se pide a GET /api/productos/:id
 export default function Producto() {
     const { id } = useParams();
     const { catalogo } = useStore();
@@ -58,7 +58,7 @@ export default function Producto() {
                 if (!activo) return;
                 const producto = normalizarProducto(datos);
                 setRemoto(producto);
-                // SE AÑADE AL CATÁLOGO PARA QUE EL CARRITO Y LOS FAVORITOS LO RECONOZCAN.
+                // SE AÑADE AL CATÁLOGO PARA QUE EL CARRITO Y LOS FAVORITOS LO RECONOZCAN
                 registrarProducto(producto);
             } catch (errorCarga) {
                 if (activo) setError(errorCarga.message);
@@ -75,7 +75,7 @@ export default function Producto() {
     return <main><section className="wrap section"><p>Cargando reloj…</p></section></main>;
 }
 
-// RELACIONADOS: OTROS RELOJES DE SU COLECCIÓN Y, DESPUÉS, UNO DE CADA COLECCIÓN DISTINTA (MÁXIMO 4).
+// RELACIONADOS: OTROS RELOJES DE SU COLECCIÓN Y, DESPUÉS, UNO DE CADA COLECCIÓN DISTINTA (MÁXIMO 4)
 function relacionadosDe(producto) {
     const catalogo = productosCatalogo();
     const mismaColeccion = catalogo.filter((otro) => otro.id !== producto.id && otro.coleccion === producto.coleccion);
@@ -99,14 +99,14 @@ function FichaProducto({ producto }) {
     useEffect(() => { document.title = 'OKIDOKEI · ' + producto.nombre; }, [producto]);
     useEffect(() => {
         // AL CAMBIAR DE PRODUCTO (OTRA RUTA /producto/…): CANTIDAD A 1 Y VUELTA SUAVE AL INICIO,
-        // COMO HACÍA producto.js CON CADA hashchange.
+        // COMO HACÍA producto.js CON CADA hashchange
         if (primeraVez.current) { primeraVez.current = false; return; }
         cantidadRef.current.value = 1;
         const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reducirMovimiento ? 'auto' : 'smooth' });
     }, [parametro]);
 
-    // LA CANTIDAD SE LEE Y ESCRIBE POR PROPIEDAD (COMO producto.js); EL ATRIBUTO value SIGUE EN 1.
+    // LA CANTIDAD SE LEE Y ESCRIBE POR PROPIEDAD (COMO producto.js); EL ATRIBUTO value SIGUE EN 1
     const leerCantidad = () => parseInt(cantidadRef.current.value, 10) || 1;
     const pasoCantidad = (paso) => { cantidadRef.current.value = limitarCantidad(leerCantidad() + paso); };
     function anadirAlCarrito() {
