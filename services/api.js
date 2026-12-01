@@ -1,5 +1,5 @@
-// const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
-const API_URL = 'https://daw-proyecto1ev-backend.onrender.com/api';
+// URL BASE DE LA API: SE LEE DE VITE_API_URL (.env) Y, SI NO ESTÁ DEFINIDA, SE USA LA DE PRODUCCIÓN (RENDER)
+const API_URL = import.meta.env.VITE_API_URL || 'https://daw-proyecto1ev-backend.onrender.com/api';
 
 // LARGO MÁXIMO DEL MOTIVO QUE SE ENSEÑA AL USUARIO
 const MAXIMO_MOTIVO = 80;
@@ -183,8 +183,7 @@ async function verTodosLosTickets(token) {
     throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al obtener las incidencias');
 }
 
-// CAMBIA UNA INCIDENCIA (TICKET). "cambios" es un objeto con los campos a modificar,
-// por ejemplo { estado: 'en curso' } o { asignarme: true }. Devuelve el ticket ya actualizado
+// CAMBIA UNA INCIDENCIA (TICKET). 
 async function editarUnTicket(token, idTicket, cambios) {
     const respuesta = await fetch(`${API_URL}/tickets/editarUno/${idTicket}`, {
         method: 'PATCH',
@@ -208,7 +207,6 @@ async function editarUnTicket(token, idTicket, cambios) {
 }
 
 // ELIMINA UNA INCIDENCIA (TICKET). En el backend lo pueden hacer MOD y ADMIN;
-// en el frontend solo se le enseña el botón al ADMIN
 async function eliminarTicket(token, idTicket) {
     const respuesta = await fetch(`${API_URL}/tickets/eliminaUno/${idTicket}`, {
         method: 'DELETE',
@@ -247,8 +245,8 @@ async function verTodosLosUsuarios(token) {
 }
 
 // CAMBIA EL ROL DE UN USUARIO ('USER', 'MOD' O 'ADMIN'). SOLO PARA ADMIN
-// PENDIENTE EN EL BACKEND: crear la ruta PATCH /usuarios/cambiarRol/:id que reciba { rol }
-// y devuelva el usuario ya actualizado (sin la contraseña)
+// Ruta del backend: PATCH /usuarios/cambiarRol/:idUsuario, recibe { rol }
+// y responde { mensaje, usuario }. Aquí se devuelve SOLO el usuario actualizado
 async function cambiarRolUsuario(token, idUsuario, rol) {
     const respuesta = await fetch(`${API_URL}/usuarios/cambiarRol/${idUsuario}`, {
         method: 'PATCH',
@@ -259,14 +257,19 @@ async function cambiarRolUsuario(token, idUsuario, rol) {
         body: JSON.stringify({ rol })
     });
 
-    if (respuesta.ok) return await respuesta.json();
+    if (respuesta.ok) {
+        const datos = await respuesta.json();
+        return datos.usuario;
+    }
 
+    // 400: FALTA EL ROL ("el rol es obligatorio") O EL ID / ROL NO SON VÁLIDOS
+    // (Mongoose lanza ValidationError si el rol no está en el enum y CastError si el id no es un ObjectId)
     const mensajesPorEstado = {
-        400: 'El rol indicado no es válido.',
+        400: 'No se pudo cambiar el rol: falta el rol o los datos no son válidos.',
         401: 'El servidor no ha podido verificar tu sesión.',
         403: 'No tienes permiso para cambiar roles.',
         404: 'Este usuario ya no existe.',
-        500: 'El servidor no pudo guardar el cambio.'
+        500: 'Error interno del servidor.'
     };
     throw await errorDeLaApi(respuesta, mensajesPorEstado, 'Error al cambiar el rol');
 }

@@ -19,7 +19,7 @@ export default function Nosotros() {
 
     <section className={'on-light section about-intro'} aria-labelledby={'histTitle'}>
         <div className={'wrap split'}>
-            <div className={'about-visual foto'}><img src={'/assets/nosotros/taller.jpg'} alt={'Relojero revisando un movimiento en el taller'} loading={'lazy'} data-foto="" {...eventosFoto} /></div>
+            <div className={'about-visual foto'}><img src={'/assets/imagenesDecorativas/sede_fisica.png'} alt={'Sede de OKIDOKEI: edificio de cristal iluminado al anochecer con el taller de relojería a la vista'} loading={'lazy'} data-foto="" {...eventosFoto} /></div>
             <div className={'about-text'}>
                 <p className={'eyebrow'}>Quiénes somos</p>
                 <h2 id={'histTitle'}>Comprar un reloj online con la misma confianza que en una boutique.</h2>
