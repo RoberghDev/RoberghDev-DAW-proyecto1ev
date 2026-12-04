@@ -5,7 +5,8 @@ import { eventosFoto } from './foto.js';
 import { productosCatalogo } from '../catalogo.js';
 
 function Icon({ name }) { return <svg className="icon" aria-hidden="true"><use href={`#i-${name}`} /></svg>; }
-// ACCIONES DE UNA TARJETA (MISMO COMPORTAMIENTO QUE LA DELEGACIÓN DE CLICS DE comun.js)
+
+// HOOK PARA DETERMINAR SI UN PRODUCTO ESTÁ EN FAVORITOS.
 export function useAccionesProducto(product) {
   const store = useStore();
   const fav = store.favorites.includes(product.id);
@@ -25,8 +26,7 @@ export function useAccionesProducto(product) {
   };
 }
 
-// TARJETA DE PRODUCTO. Mismo HTML que las cards de las plantillas (tienda y portada)
-// destacada: VARIANTE DE LA PORTADA, SIN LOS data-* DE FILTRADO DE LA TIENDA
+// TARJETA DE PRODUCTO PARA LA TIENDA
 export function ProductCard({ product, order, hidden = false, destacada = false }) {
   const collection = buscarColeccion(product.coleccion);
   const { fav, favLabel, toggleFav, add } = useAccionesProducto(product);
@@ -71,10 +71,35 @@ export function ProductCard({ product, order, hidden = false, destacada = false 
   );
 }
 
-// TARJETA QUE GENERABA OKI.tarjetaHTML (RELACIONADOS DE LA FICHA Y FAVORITOS): SIN LOS data-*
-// DE FILTRADO, CON alt VACÍO Y EL CORAZÓN SIN aria-hidden
+// TARJETA SIMPLIFICADA.
 export function TarjetaSimple({ product }) {
   const collection = buscarColeccion(product.coleccion);
   const { fav, favLabel, toggleFav, add } = useAccionesProducto(product);
-  return <article className="card" data-id={product.id}><div className="card-media"><a className="card-img foto" href={`/producto/${product.id}`} tabIndex="-1" aria-hidden="true"><img src={fotoProducto(product)} alt="" loading="lazy" data-foto="" {...eventosFoto} /></a>{product.limitado ? <span className="tag">Edición limitada</span> : product.nuevo ? <span className="tag">Nuevo</span> : null}<button className="fav" type="button" data-fav={product.id} aria-pressed={String(fav)} aria-label={favLabel} onClick={toggleFav}><svg className="icon"><use href="#i-heart" /></svg></button></div><div className="card-body"><p className="card-coll">{collection.nombre}</p><h3 className="card-name"><a href={`/producto/${product.id}`}>{product.nombre}</a></h3><p className="card-spec">{resumenProducto(product)}</p><div className="card-foot"><span className="card-price">{precioTexto(product.precio)}</span><button className="add-btn" type="button" data-add={product.id} onClick={add}><svg className="icon" aria-hidden="true"><use href="#i-bag" /></svg>Añadir</button></div></div></article>;
+  return <article className="card" data-id={product.id}>
+    <div className="card-media">
+      <a className="card-img foto" href={`/producto/${product.id}`} tabIndex="-1" aria-hidden="true">
+        <img src={fotoProducto(product)} alt="" loading="lazy" data-foto="" {...eventosFoto} />
+      </a>{product.limitado ?
+        <span className="tag">Edición limitada</span> : product.nuevo ? <span className="tag">Nuevo</span> : null}
+      <button className="fav" type="button" data-fav={product.id} aria-pressed={String(fav)} aria-label={favLabel} onClick={toggleFav}>
+        <svg className="icon">
+          <use href="#i-heart" /></svg>
+      </button>
+    </div>
+    <div className="card-body">
+      <p className="card-coll">{collection.nombre}</p>
+      <h3 className="card-name">
+        <a href={`/producto/${product.id}`}>{product.nombre}</a>
+      </h3>
+      <p className="card-spec">{resumenProducto(product)}</p>
+      <div className="card-foot">
+        <span className="card-price">{precioTexto(product.precio)}</span>
+        <button className="add-btn" type="button" data-add={product.id} onClick={add}>
+          <svg className="icon" aria-hidden="true">
+            <use href="#i-bag" />
+          </svg>Añadir
+        </button>
+      </div>
+    </div>
+  </article>;
 }

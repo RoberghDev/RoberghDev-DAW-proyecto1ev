@@ -30,13 +30,13 @@ export default function Legal() {
             </section>
             <section id={'privacidad'} className={'prose'} aria-labelledby={'privTitle'}>
                 <h2 id={'privTitle'}>Política de privacidad</h2>
-                <p>Tratamos tus datos conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
+                <p>Tratamos tus datos conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD). Eso es lo que tenemos obligación legal de poner pero tus datos están guardados en servidores de Rusia gestionado por nuestro colega Vladimir en busca y captura en la Unión Europea por espionaje en favor de Rusia. Un tío de fiar.</p>
                 <ul><li><strong>Responsable:</strong> [Razón social], [NIF].</li><li><strong>Finalidad:</strong> gestionar tus pedidos, responder a tus consultas y, si lo aceptas, enviarte la newsletter.</li><li><strong>Legitimación:</strong> la ejecución del contrato de compra y tu consentimiento.</li><li><strong>Conservación:</strong> el tiempo necesario para cumplir las obligaciones legales.</li><li><strong>Derechos:</strong> puedes acceder, rectificar, suprimir, oponerte y portar tus datos escribiendo a [correo de la tienda]. También puedes reclamar ante la Agencia Española de Protección de Datos.</li></ul>
             </section>
             <section id={'cookies'} className={'prose'} aria-labelledby={'cookTitle'}>
                 <h2 id={'cookTitle'}>Política de cookies</h2>
-                <p>Esta web no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) lo necesario para que funcione: tu carrito, tus favoritos y, si creas una cuenta, tu nombre y correo.</p>
-                <p>Puedes borrar estos datos en cualquier momento desde la configuración de tu navegador. Si en el futuro añadimos herramientas de analítica o publicidad, te pediremos permiso antes con un aviso de cookies.</p>
+                <p>Esta web no usa cookies de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) lo necesario para que funcione: tu carrito, tus favoritos y, si creas una cuenta, tu nombre y correo. A parte de eso el usuario solo hace un pacto en el que vende su alma al diablo.</p>
+                <p>Puedes borrar estos datos en cualquier momento desde la configuración de tu navegador. Si en el futuro añadimos herramientas de analítica o publicidad, te pediremos permiso antes con un aviso de cookies. Luego no va a haber adblock que te libre de la cantidad de anuncios que te vas a comer.</p>
             </section>
         </div>
     </div></div>

@@ -6,16 +6,10 @@ import { editarUnTicket, eliminarTicket, verTodosLosTickets } from '../../servic
 
 // VISTA DE GESTIÓN (ROLES MOD Y ADMIN): TABLA CON TODAS LAS INCIDENCIAS
 // Solo se pueden cambiar dos cosas: el estado (desplegable) y el responsable
-// (botón para asignársela uno mismo). El resto de columnas son de solo lectura
-// Props:
-// - sesion: { token, id, rol } de quien ha iniciado sesión
-// - puedeEliminar: true para el ADMIN; añade la columna con el botón "Eliminar"
-//   "= false" es el valor por defecto si no se pasa la prop (el caso del MOD)
 export default function IncidenciasModerador({ sesion, puedeEliminar = false }) {
     const [incidencias, setIncidencias] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState('');
-    // ID DE LA INCIDENCIA QUE SE ESTÁ GUARDANDO (PARA DESACTIVAR SU FILA MIENTRAS TANTO)
     const [guardando, setGuardando] = useState(null);
 
     useEffect(() => {

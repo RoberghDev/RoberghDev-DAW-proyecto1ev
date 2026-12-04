@@ -5,9 +5,6 @@ import { ROLES_USUARIO, textoRol } from '../usuarios.js';
 import { cambiarRolUsuario, verTodosLosUsuarios } from '../../services/api.js';
 
 // VISTA DE GESTIÓN DE USUARIOS (SOLO ADMIN): TABLA CON TODOS LOS USUARIOS
-// Lo único que se puede cambiar es el rol (desplegable). El resto es de solo lectura
-// Props:
-// - sesion: { token, id, rol } de quien ha iniciado sesión
 export default function GestionUsuarios({ sesion }) {
     const [usuarios, setUsuarios] = useState([]);
     const [cargando, setCargando] = useState(true);
